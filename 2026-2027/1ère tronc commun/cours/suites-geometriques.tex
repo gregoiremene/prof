@@ -31,7 +31,7 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \cfoot{\thepage}
-\rfoot{\textit{G.M.}}
+\rfoot{\textit{G.M. (inspiré d'Yvan Monka)}}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
@@ -59,7 +59,7 @@ cross/.default={4pt}}
 
 \begin{center}
     {\LARGE \textbf{Suites géométriques}}\\[4mm]
-    {\large -- 1\up{ère} --}
+    {\large -- 1\up{ère} enseignement scientifique --}
 \end{center}
 
 \vspace{10pt}
@@ -331,22 +331,32 @@ Déterminer le sens de variation des suites géométriques $(u_n)$ et $(v_n)$ d�
 
 \newpage
 \underline{Représentation graphique :} on représente une suite $(u_n)$ par les points de
-coordonnées $(n\,;\,u_n)$. Exemple avec $u_n = 4 \times 2^{\,n}$ :
+coordonnées $(n\,;\,u_n)$.
 
 \vspace{5pt}
+Exemple avec $u_n = 4 \times 2^{\,n}$ :
+
+\begin{center}
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        $n$    & 0  & 1  & 2 & 3 & 4  \\ \hline
+        $u_n$ &  \hspace{1cm}  &  \hspace{1cm}  &   \hspace{1cm} & \hspace{1cm} & \hspace{1cm} \\ \hline
+    \end{tabular}
+\end{center}
+
 \begin{center}
 \begin{tikzpicture}
 \begin{axis}[
-    width=11cm, height=7.5cm,
+    width=13cm, height=10.5cm,
     axis lines=center,
     grid=both,
     minor tick num=1,
-    xmin=-0.5, xmax=4.5, ymin=0, ymax=70,
+    xmin=-0.5, xmax=4.5, ymin=0, ymax=73,
     xtick={0,1,2,3,4},
     ytick={0,10,20,30,40,50,60,70},
     xlabel={$n$}, ylabel={$u_n$},
 ]
-\addplot[only marks, mark=*, blue] coordinates {(0,4) (1,8) (2,16) (3,32) (4,64)};
+% \addplot[only marks, mark=*, blue] coordinates {(0,4) (1,8) (2,16) (3,32) (4,64)};
 \end{axis}
 \end{tikzpicture}
 \end{center}
@@ -357,7 +367,6 @@ Lorsque $q > 1$ (et $u_0 > 0$), on parle de \textbf{croissance exponentielle}.
 % ============================
 %   IV/ Comparaison de suites
 % ============================
-\newpage
 \section*{\textcolor{red}{IV/ Comparaison de suites}}
 
 \begin{mdframed}[
@@ -381,7 +390,16 @@ Le placement initial est de 200~\euro. On note $u_n$ la valeur du capital après
 placement A, et $v_n$ pour le placement B.
 
 \vspace{5pt}
-\textbf{1)} \textbf{a)} Calculer $u_1$, $u_2$ et $u_3$. \hspace{1cm}\textbf{b)} Calculer $v_1$, $v_2$
+\textbf{1)} \textbf{a)} Calculer $u_1$, $u_2$ et $u_3$.
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\newpage
+\textbf{b)} Calculer $v_1$, $v_2$
 et $v_3$.
 
 \vspace{0.5cm}
@@ -389,6 +407,7 @@ et $v_3$.
 
 \vspace{0.5cm}
 {\color{black!45}\dotfill}
+
 
 \vspace{0.5cm}
 \textbf{2)} Quelle est la nature des suites $(u_n)$ et $(v_n)$ ? Donner le premier terme et la raison
@@ -399,6 +418,10 @@ de chacune.
 
 \vspace{0.5cm}
 {\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
 
 \vspace{0.5cm}
 \textbf{3)} Exprimer $u_n$ et $v_n$ en fonction de $n$.
@@ -415,7 +438,7 @@ de chacune.
     linecolor=black,
     backgroundcolor=black!6
 ]
-\underline{Méthode :} on saisit l'expression du terme général dans la calculatrice (comme une
+\underline{Méthode :} on saisit l'expression du terme général dans la \textbf{calculatrice} (comme une
 fonction), on affiche la \textbf{table} avec un pas de 1, puis on repère le premier $n$ pour lequel
 $u_n < v_n$.
 \end{mdframed}
@@ -425,12 +448,16 @@ $u_n < v_n$.
 
 \vspace{0.5cm}
 {\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
 \end{mdframed}
 
 % ============================
 %   RÉSUMÉ
 % ============================
-\vspace{15pt}
+\vspace{-10pt}
 \begin{mdframed}[
     linewidth=1pt,
     roundcorner=5pt,
@@ -442,7 +469,7 @@ $u_n < v_n$.
 {\color{ForestGreen}\textbf{\underline{Résumé :}}} $(u_n)$ suite géométrique de raison $q$ positive
 et de premier terme $u_0$ positif.
 
-\vspace{5pt}
+\vspace{-15pt}
 \begin{center}
     \setlength{\tabcolsep}{12pt}
     \renewcommand{\arraystretch}{1.6}
@@ -451,6 +478,13 @@ et de premier terme $u_0$ positif.
         \textbf{Définition} & $u_{n+1} = q \times u_n$ \\ \hline
         \textbf{Forme explicite} & $u_n = u_0 \times q^{\,n}$ \\ \hline
         \textbf{Sens de variation} & $q>1$ : croissante \quad ; \quad $0<q<1$ : décroissante \\ \hline
+        \textbf{Représentation graphique} &
+        \begin{minipage}[c]{0.6\textwidth}
+            \centering
+            \vspace{5pt}
+            On parle de \textbf{croissance exponentielle} de la forme \\[4pt]
+            \includegraphics[width=0.5\textwidth]{croissance.png}
+        \end{minipage} \\ \hline
     \end{tabular}
 \end{center}
 \end{mdframed}
