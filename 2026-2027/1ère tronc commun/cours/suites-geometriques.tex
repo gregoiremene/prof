@@ -1,0 +1,458 @@
+\documentclass[12pt]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+% \usepackage[draft]{graphicx}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{mdframed}
+\usepackage{array}
+\usepackage[thinlines]{easytable}
+\usepackage{tkz-tab}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{sectsty}
+\usepackage[inline]{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multido}
+\usepackage{eurosym}
+% --- Page ---
+\geometry{margin=2cm}
+
+% Footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\cfoot{\thepage}
+\rfoot{\textit{G.M.}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Pour les normes :
+\newcommand*{\norme}[1]{\left\lVert\overrightarrow{#1}\right\rVert}
+
+\usetikzlibrary{shapes.misc}
+
+\tikzset{cross/.style={cross out, draw=black, minimum size=2*(#1-\pgflinewidth), inner sep=0pt, outer sep=0pt},
+%default radius will be 1pt.
+cross/.default={4pt}}
+
+% mettre dans le préambule, après \usepackage{xcolor}
+\usepackage{sectsty} % gère facilement la couleur des titres
+\setlength{\parindent}{0pt}
+
+\sectionfont{\color{red}\Large\bfseries\underline}     % pour \section*
+\subsectionfont{\color{red}\large\bfseries\hspace{1cm}}
+
+\begin{document}
+
+% ============================
+%   SUITES GÉOMÉTRIQUES
+% ============================
+
+\begin{center}
+    {\LARGE \textbf{Suites géométriques}}\\[4mm]
+    {\large -- 1\up{ère} --}
+\end{center}
+
+\vspace{10pt}
+\hrule
+\vspace{0pt}
+
+% ============================
+%   I/ Relation de récurrence
+% ============================
+\section*{\textcolor{red}{I/ Relation de récurrence}}
+
+\vspace{5pt}
+\underline{Exemples d'introduction :}
+
+\vspace{5pt}
+\textbf{a)} Considérons la suite $(u_n)$ où l'on passe d'un terme au suivant en
+\textbf{multipliant par 2}. Si le premier terme est $u_0 = 5$ :
+
+\vspace{10pt}
+\hspace{1cm}$u_0 = 5$ \hspace{1cm} $u_1 =$ \_\_\_\_\_\_ \hspace{1cm} $u_2 =$ \_\_\_\_\_\_
+\hspace{1cm} $u_3 =$ \_\_\_\_\_\_
+
+\vspace{5pt}
+Une telle suite est appelée une \textbf{suite géométrique de raison 2} et de \textbf{premier terme} 5.
+Elle est définie par :
+\[
+    \begin{cases} u_0 = 5 \\ u_{n+1} = 2\,u_n \end{cases}
+\]
+
+\textbf{b)} Soit la suite géométrique $(v_n)$ de premier terme 4 et de raison 0,1 :
+
+\vspace{10pt}
+\hspace{1cm}$v_0 = 4$ \hspace{0.8cm} $v_1 = 0{,}1 \times 4 =$ \_\_\_\_\_\_ \hspace{0.8cm}
+$v_2 =$ \_\_\_\_\_\_ \hspace{0.8cm} $v_3 =$ \_\_\_\_\_\_
+
+\vspace{5pt}
+Elle est donc définie par :
+\[
+    \begin{cases} v_0 = 4 \\ v_{n+1} = \text{\_\_\_\_\_\_\_\_} \end{cases}
+\]
+
+\vspace{5pt}
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=ForestGreen,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{ForestGreen}
+\textbf{\underline{Définition :}}}
+
+\vspace{5pt}
+Une suite $(u_n)$ est une \textbf{suite géométrique} s'il existe un nombre réel $\bm{q>0}$, tel que pour tout entier $n$ :
+\[
+    \bm{u_{n+1} = }
+\]
+
+\vspace{5pt}
+Le nombre $q$ est appelé \_\_\_\_\_\_\_\_\_\_ de la suite.
+\end{mdframed}
+
+\vspace{5pt}
+\underline{Remarque :} dans le cas où $q < 0$, la suite est également géométrique, mais cette
+situation n'est pas au programme cette année.
+
+\vspace{10pt}
+{\color{red}\underline{\textbf{Rappel :}} \textbf{coefficients multiplicateurs}}
+
+\vspace{5pt}
+\hspace{1cm}
+Augmenter un nombre de $t\%$ revient à le multiplier par : {\color{black!45}\dotfill}
+
+
+\vspace{15pt}
+\hspace{1cm}
+\underline{exemple :} Un blouson mis en vente à 60€ augmente de $20\%$. 
+
+\hspace{2.9cm} Son nouveau prix est de :
+
+
+\newpage
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°1 :} Reconnaître une suite géométrique (exemple concret).}}
+
+\vspace{5pt}
+On place un capital de 500~\euro\ sur un compte dont les intérêts annuels s'élèvent à 4~\%.
+
+\vspace{10pt}
+Chaque année, le capital est donc multiplié par \_\_\_\_\_\_\_\_.
+
+\vspace{5pt}
+\textbf{1)} Calculer $u_1$, $u_2$ et $u_3$.
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+\textbf{2)} Donner la nature de la suite $(u_n)$, son premier terme et sa raison, puis exprimer
+$u_{n+1}$ en fonction de $u_n$.
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+\end{mdframed}
+
+% ============================
+%   II/ Forme explicite
+% ============================
+\vspace{10pt}
+\section*{\textcolor{red}{II/ Forme explicite en fonction de $n$}}
+
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=Red,
+    innertopmargin=10pt,
+    innerbottommargin=0pt
+]
+{\color{red}
+\textbf{\underline{Propriété :}}
+
+\vspace{5pt}
+Soit $(u_n)$ une suite géométrique de raison $q$ et de premier terme $u_0$. Pour tout entier
+naturel $n$ :
+\[
+    \bm{u_n = \ \ \ \ \ \ \ }
+\]
+}
+\end{mdframed}
+
+\vspace{5pt}
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+$\bm{\triangle}$ \underline{À noter :} si le premier terme donné est $u_1$ (et non $u_0$), il peut
+être pratique d'appliquer directement la formule $\ u_n = u_1 \times q^{\,n-1}$.
+\end{mdframed}
+
+\vspace{10pt}
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°2 :} Déterminer l'expression en fonction de $n$.}}
+
+\vspace{5pt}
+\textbf{a)} Déterminer l'expression en fonction de $n$ de la suite géométrique définie par :
+$\begin{cases} u_0 = 3 \\ u_{n+1} = 4\,u_n \end{cases}$
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+\textbf{b)} Déterminer l'expression en fonction de $n$ de la suite géométrique définie par :
+$\begin{cases} u_1 = 5 \\ u_{n+1} = 2\,u_n \end{cases}$
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+\end{mdframed}
+
+% ============================
+%   III/ Variation et représentation graphique
+% ============================
+\vspace{10pt}
+\section*{\textcolor{red}{III/ Variation et représentation graphique}}
+
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=Red,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{red}
+\textbf{\underline{Propriété :}}
+
+\vspace{5pt}
+Soit $(u_n)$ une suite géométrique de raison $q$ et de premier terme $u_0$ \textbf{strictement}
+
+\textbf{positif} ($\bm{u_0>0}$)
+
+\vspace{5pt}
+\begin{itemize}
+    \item Si $q > 1$, alors la suite $(u_n)$ est \_\_\_\_\_\_\_\_\_\_\_\_.
+    
+    \vspace{10pt}
+    \item Si $q = 1$, alors la suite $(u_n)$ est \_\_\_\_\_\_\_\_\_\_\_\_.
+    
+    \vspace{10pt}
+    \item Si $0 < q < 1$, alors la suite $(u_n)$ est \_\_\_\_\_\_\_\_\_\_\_\_.
+\end{itemize}
+}
+\end{mdframed}
+
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°3 :} Déterminer le sens de variation.}}
+
+\vspace{5pt}
+Déterminer le sens de variation des suites géométriques $(u_n)$ et $(v_n)$ définies par :
+\begin{center}
+    \setlength{\tabcolsep}{25pt}
+    \begin{tabular}{cc}
+        $a)\ u_n = 4 \times 2^{\,n}$ &
+        $b)\ \begin{cases} v_0 = 2 \\ v_{n+1} = \dfrac{1}{2}\,v_n \end{cases}$
+    \end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\end{mdframed}
+
+\newpage
+\underline{Représentation graphique :} on représente une suite $(u_n)$ par les points de
+coordonnées $(n\,;\,u_n)$. Exemple avec $u_n = 4 \times 2^{\,n}$ :
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=11cm, height=7.5cm,
+    axis lines=center,
+    grid=both,
+    minor tick num=1,
+    xmin=-0.5, xmax=4.5, ymin=0, ymax=70,
+    xtick={0,1,2,3,4},
+    ytick={0,10,20,30,40,50,60,70},
+    xlabel={$n$}, ylabel={$u_n$},
+]
+\addplot[only marks, mark=*, blue] coordinates {(0,4) (1,8) (2,16) (3,32) (4,64)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{5pt}
+Lorsque $q > 1$ (et $u_0 > 0$), on parle de \textbf{croissance exponentielle}.
+
+% ============================
+%   IV/ Comparaison de suites
+% ============================
+\newpage
+\section*{\textcolor{red}{IV/ Comparaison de suites}}
+
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°4 :} Comparer deux placements.}}
+
+\vspace{5pt}
+Une banque propose deux options de placement :
+\begin{itemize}
+    \item \textbf{Placement A :} chaque année, la banque reverse 6~\% du \textbf{capital de départ}.
+    \item \textbf{Placement B :} chaque année, la banque reverse 4~\% du \textbf{capital de l'année
+    précédente}.
+\end{itemize}
+Le placement initial est de 200~\euro. On note $u_n$ la valeur du capital après $n$ années pour le
+placement A, et $v_n$ pour le placement B.
+
+\vspace{5pt}
+\textbf{1)} \textbf{a)} Calculer $u_1$, $u_2$ et $u_3$. \hspace{1cm}\textbf{b)} Calculer $v_1$, $v_2$
+et $v_3$.
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+\textbf{2)} Quelle est la nature des suites $(u_n)$ et $(v_n)$ ? Donner le premier terme et la raison
+de chacune.
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+\textbf{3)} Exprimer $u_n$ et $v_n$ en fonction de $n$.
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+\textbf{4)} Déterminer le plus petit entier $n$ tel que $u_n < v_n$. Interpréter le résultat.
+
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :} on saisit l'expression du terme général dans la calculatrice (comme une
+fonction), on affiche la \textbf{table} avec un pas de 1, puis on repère le premier $n$ pour lequel
+$u_n < v_n$.
+\end{mdframed}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+\end{mdframed}
+
+% ============================
+%   RÉSUMÉ
+% ============================
+\vspace{15pt}
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=ForestGreen,
+    backgroundcolor=ForestGreen!4,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{ForestGreen}\textbf{\underline{Résumé :}}} $(u_n)$ suite géométrique de raison $q$ positive
+et de premier terme $u_0$ positif.
+
+\vspace{5pt}
+\begin{center}
+    \setlength{\tabcolsep}{12pt}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{|l|c|}
+        \hline
+        \textbf{Définition} & $u_{n+1} = q \times u_n$ \\ \hline
+        \textbf{Forme explicite} & $u_n = u_0 \times q^{\,n}$ \\ \hline
+        \textbf{Sens de variation} & $q>1$ : croissante \quad ; \quad $0<q<1$ : décroissante \\ \hline
+    \end{tabular}
+\end{center}
+\end{mdframed}
+
+\end{document}

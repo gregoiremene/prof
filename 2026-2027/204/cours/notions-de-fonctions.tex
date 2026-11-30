@@ -1,0 +1,704 @@
+\documentclass[12pt]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+% \usepackage[draft]{graphicx}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{mdframed}
+\usepackage{array}
+\usepackage[thinlines]{easytable}
+\usepackage{tkz-tab}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{sectsty}
+\usepackage[inline]{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multido}
+\usepackage{eurosym}
+% --- Page ---
+\geometry{margin=2cm}
+
+% Footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\cfoot{\thepage}
+\rfoot{\textit{G.M.}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Pour les normes :
+\newcommand*{\norme}[1]{\left\lVert\overrightarrow{#1}\right\rVert}
+
+\usetikzlibrary{shapes.misc}
+
+\tikzset{cross/.style={cross out, draw=black, minimum size=2*(#1-\pgflinewidth), inner sep=0pt, outer sep=0pt},
+%default radius will be 1pt.
+cross/.default={4pt}}
+
+% mettre dans le préambule, après \usepackage{xcolor}
+\usepackage{sectsty} % gère facilement la couleur des titres
+\setlength{\parindent}{0pt}
+
+\sectionfont{\color{red}\Large\bfseries}     % pour \section*
+\subsectionfont{\color{red}\large\bfseries\hspace{1cm}}
+
+\begin{document}
+
+% ============================
+%   NOTION DE FONCTION
+% ============================
+
+\begin{center}
+    {\LARGE \textbf{Notion de fonction}}\\[4mm]
+    {\large -- 2\up{nde} --}
+\end{center}
+
+\vspace{10pt}
+\hrule
+\vspace{0pt}
+
+% ============================
+%   I/ Vocabulaire et notations
+% ============================
+\section*{\textcolor{red}{I/ Vocabulaire et notations}}
+
+\vspace{5pt}
+\underline{Exemple d'introduction :}
+
+\vspace{5pt}
+Dans un théâtre, l'achat d'un abonnement à 20~\euro\ permet d'avoir un tarif réduit et de payer
+chaque place de spectacle 12~\euro.
+
+\vspace{5pt}
+Prix à payer pour :
+
+\vspace{5pt}
+\textbullet\ 2 places : $20 + 2 \times 12 =$ \_\_\_\_\_\_ \euro
+
+\vspace{5pt}
+\textbullet\ 4 places : $20 + 4 \times 12 =$ \_\_\_\_\_\_ \euro
+
+\vspace{5pt}
+\textbullet\ 10 places : $20 + 10 \times 12 =$ \_\_\_\_\_\_ \euro
+
+\vspace{5pt}
+\textbullet\ $x$ places : $20 + x \times 12 =$ \_\_\_\_\_\_\_\_\_\_\_\_ \euro
+
+\vspace{10pt}
+Pour un nombre de places donné, on fait \textbf{correspondre} le prix à payer. Cette correspondance
+peut porter un nom : on l'appelle par exemple $f$, et on note :
+\[
+    f : x \longmapsto 20 + 12x
+\]
+qui se lit « à $x$, on associe $20 + 12x$ ».
+
+\vspace{10pt}
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=ForestGreen,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{ForestGreen}
+\textbf{\underline{Définition :}}}
+
+\vspace{5pt}
+Une \textbf{fonction} $f$ est une « machine » mathématique qui, à un nombre donné, associe
+un autre nombre.
+
+\vspace{10pt}
+\begin{center}
+$x \quad \overset{\displaystyle f}{\longmapsto} \quad 20 + 12x$
+
+\vspace{5pt}
+\footnotesize (nombre de départ) \hspace{2.5cm} (nombre associé)
+\end{center}
+
+\vspace{5pt}
+$\bullet$\ $x$ est appelée la \textbf{variable}.
+
+\vspace{5pt}
+$\bullet$\ On note également $f(x) = 20 + 12x$, qui se lit « \_\_\_\_\_\_\_\_\_\_\_\_ ».
+\end{mdframed}
+
+\vspace{5pt}
+\underline{Remarque :} $f : 10 \longmapsto 140$ peut donc aussi s'écrire $f(\ \_\_\_\ ) =$ \_\_\_\_\_\_.
+
+\vspace{10pt}
+On peut résumer les résultats précédents dans un \textbf{tableau de valeurs} :
+
+\vspace{5pt}
+\begin{center}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        $x$    & 2  & 4  & 10  \\ \hline
+        $f(x)$ &  \hspace{1cm}  &  \hspace{1cm}  &   \hspace{1cm}  \\ \hline
+    \end{tabular}
+\end{center}
+
+\vspace{10pt}
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°1 :} Résoudre un problème à l'aide d'une fonction.}}
+
+\vspace{5pt}
+On donne le programme de calcul suivant :
+\begin{itemize}
+    \item Choisir un nombre
+    \item Enlever 2
+    \item Multiplier par 2
+    \item Ajouter 3
+\end{itemize}
+
+\vspace{5pt}
+\textbf{1)} Appliquer le programme en prenant 4 comme nombre de départ.
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+\textbf{2)} On prend $x$ comme nombre de départ. Donner le résultat du programme en fonction de $x$.
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+\textbf{3)} On appelle $f$ la fonction qui associe à $x$ le résultat du programme. Donner l'expression
+de 
+
+\vspace{10pt}
+$f$ avec les deux notations : \quad $f : x \longmapsto$ \dotfill \quad ; \quad $f(x) =$ \dotfill
+
+\vspace{0.5cm}
+\textbf{4)} Compléter le tableau de valeurs :
+\begin{center}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        $x$    & 4  & 6  & 10  \\ \hline
+        $f(x)$ &  \hspace{1cm}  &  \hspace{1cm}  &  \hspace{1cm}   \\ \hline
+    \end{tabular}
+\end{center}
+\end{mdframed}
+
+% ============================
+%   II/ Image et antécédent
+% ============================
+\vspace{10pt}
+\section*{\textcolor{red}{II/ Image et antécédent}}
+
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=ForestGreen,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{ForestGreen}
+\textbf{\underline{Définition :}}}
+
+\vspace{5pt}
+Dire que $f(2) = 5$ signifie que $2 \longmapsto 5$. On dit que :
+
+\vspace{15pt}
+$\bullet$\ 5 est \textbf{\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_} de 2 par la fonction $f$ ;
+
+\vspace{15pt}
+$\bullet$\ 2 est \textbf{\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_} de 5 par la fonction $f$.
+\end{mdframed}
+
+\vspace{5pt}
+\underline{Remarques :}
+\begin{itemize}
+    \item Un nombre peut posséder \textbf{plusieurs} \_\_\_\_\_\_\_\_\_\_\_\_.
+    
+    \vspace{10pt}
+    \item Un nombre possède \textbf{une unique} \_\_\_\_\_\_\_\_\_\_\_\_.
+\end{itemize}
+
+\vspace{10pt}
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°2 :} Déterminer une image et un antécédent à partir d'un
+tableau.}}
+
+\vspace{5pt}
+Soit le tableau de valeurs suivant de la fonction $f$ :
+\begin{center}
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        $x$    & $-4$ & 6  & 10   & 18 & 20 \\ \hline
+        $f(x)$ & 18   & 20 & $-4$ & 38 & 18 \\ \hline
+    \end{tabular}
+\end{center}
+
+\vspace{5pt}
+\underline{Compléter :}
+
+\vspace{10pt}
+\textbf{a)} L'image de $-4$ par $f$ est \_\_\_\_\_\_\_
+
+\vspace{10pt}
+\textbf{b)} $f :$ \_\_\_\_\_\_\_ $\longmapsto -4$
+
+\vspace{10pt}
+\textbf{c)} $f(20) =$ \_\_\_\_\_\_\_
+
+\vspace{10pt}
+\textbf{d)} Un antécédent de 18 par $f$ est \_\_\_\_\_\_\_
+\end{mdframed}
+
+\vspace{10pt}
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°3 :} Déterminer une image et un antécédent par le calcul.}}
+
+\vspace{5pt}
+\textbf{a)} Soit la fonction $g$ définie par $g(x) = x^2 - 2$. Calculer l'image de 6 par $g$.
+
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :} calculer l'image d'un nombre, c'est \underline{\textbf{remplacer} $\bm{x}$} par ce nombre dans
+l'expression de la fonction.
+\end{mdframed}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+\textbf{b)} Soit la fonction $f$ définie par $f(x) = 2x - 3$. Déterminer un antécédent de $-5$ par $f$.
+
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :} chercher un antécédent de $-5$, c'est \underline{\textbf{résoudre l'équation}} $f(x) = -5$.
+\end{mdframed}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{20pt}
+\end{mdframed}
+
+% ============================
+%   III/ Ensemble de définition
+% ============================
+\newpage
+\section*{\textcolor{red}{III/ Ensemble de définition d'une fonction}}
+
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=ForestGreen,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{ForestGreen}
+\textbf{\underline{Définition :}}}
+
+\vspace{5pt}
+Soit $D$ une partie de l'ensemble des nombres réels $\mathbb{R}$. Soit une fonction $f$ telle que :
+\[
+\begin{array}{c}
+    f : \_\_\_\_ \longmapsto \mathbb{R} \\[10pt]
+    \hspace{1.5cm} x \hspace{0.4cm} \longrightarrow f(x)
+\end{array}
+\]
+
+\vspace{5pt}
+$D$ est appelé \textbf{l'ensemble de définition} de la fonction $f$.
+
+\vspace{10pt}
+$x$ appartient à \_\_\_\_\_
+
+\vspace{10pt}
+$f(x)$ appartient à \_\_\_\_\_
+\end{mdframed}
+
+\vspace{5pt}
+\underline{Remarques :}
+\begin{itemize}
+    \item L'ensemble de définition de $f$ est l'ensemble des nombres qui admettent une image par $f$.
+    \item Les valeurs de $x$ qui n'appartiennent pas à l'ensemble de définition sont appelées 
+    
+    \vspace{10pt}
+    les \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+\end{itemize}
+
+\vspace{15pt}
+\underline{Exemple :} La fonction $f$ définie par $f(x) = \dfrac{1}{x}$ ne possède pas d'image pour
+$x =$ \_\_\_\_ 
+
+\vspace{15pt}car \dotfill
+
+\vspace{15pt}
+Son ensemble de définition est $D = $ \_\_\_\_\_\_\_\_\_\_\_\_
+
+\vspace{10pt}
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°4 :} Déterminer un ensemble de définition.}}
+
+\vspace{5pt}
+Déterminer l'ensemble de définition des fonctions suivantes :
+\begin{center}
+    \setlength{\tabcolsep}{15pt}
+    \begin{tabular}{ccc}
+        $a)\ f(x) = 2x^2$ &
+        $b)\ g(x) = \sqrt{4x + 3}$ &
+        $c)\ h(x) = \dfrac{2x + 5}{2x - 1}$
+    \end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+\vspace{20pt}
+\end{mdframed}
+
+% ============================
+%   IV/ Représentation graphique
+% ============================
+\newpage
+\section*{\textcolor{red}{IV/ Représentation graphique d'une fonction}}
+
+\subsection*{\hspace{1cm} 1) Construction d'une courbe}
+
+\vspace{5pt}
+\underline{Méthode :} Représenter graphiquement une fonction.
+
+\vspace{5pt}
+Soit la fonction $f$ définie par $f(x) = 5x - x^2$. On donne un tableau de valeurs de $f$ ;
+compléter puis placer les points dans le repère ci-dessous.
+
+\vspace{5pt}
+\begin{center}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        $x$    & 1 & 1,5 & 2 & 2,5 & 3 & 3,5 & 4 & 4,5 \\ \hline
+        $f(x)$ & \hspace{1cm}  &  \hspace{1cm}   & \hspace{1cm}  &   \hspace{1cm}  &  \hspace{1cm} &  \hspace{1cm}   & \hspace{1cm}  &  \hspace{1cm}   \\ \hline
+    \end{tabular}
+\end{center}
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=10cm,
+    axis lines=center,
+    grid=both,
+    minor tick num=1,
+    xmin=-1, xmax=6, ymin=-1, ymax=7,
+    xtick={-1,0,1,2,3,4,5,6},
+    ytick={-1,0,1,2,3,4,5,6,7},
+    xlabel={$x$}, ylabel={$f(x)$},
+]
+% (Courbe à tracer en classe à partir du tableau de valeurs.)
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{5pt}
+\underline{Remarque :} de façon générale, l'équation de la courbe d'une fonction $f$ se note
+$y = f(x)$. Ici, la courbe de $f$ peut donc se noter $y = 5x - x^2$.
+
+\vspace{10pt}
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°5 :} Vérifier qu'un point appartient à une courbe.}}
+
+\vspace{5pt}
+Soit la fonction $f$ définie par $f(x) = x^2 + 3$. Vérifier que le point de coordonnées
+$(-2\,;\,7)$ appartient à la courbe de $f$.
+
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :} le point $(a\,;\,b)$ appartient à la courbe de $f$ si et seulement si
+$f(a) = b$.
+\end{mdframed}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+\end{mdframed}
+
+\subsection*{\hspace{1cm} 2) Lecture graphique d'une image et d'un antécédent}
+
+\begin{minipage}[t]{.45\textwidth}%
+    \vspace{0pt}
+    On considère la fonction $f$ représentée ci-dessous.
+
+    \vspace{5pt}
+    \includegraphics[width=1\textwidth]{lecture-graphique.png}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{.5\textwidth}%
+    \vspace{0pt}
+    \underline{Déterminer graphiquement :}
+
+    \vspace{5pt}
+    \textbf{a)} L'image de 7 par la fonction $f$ : \dotfill
+
+    \begin{mdframed}[
+        linewidth=0.5pt,
+        roundcorner=5pt,
+        linecolor=black,
+        backgroundcolor=black!6
+    ]
+    \underline{Méthode :} pour lire l'image de 7, on part de l'abscisse 7, on rejoint la courbe, puis on
+    lit la valeur sur l'axe des ordonnées.
+    \end{mdframed}
+
+    \vspace{5pt}
+    \textbf{b)} Trois antécédents de 1 par la fonction $f$ :
+
+    \vspace{10pt}
+    \dotfill
+
+    \begin{mdframed}[
+        linewidth=0.5pt,
+        roundcorner=5pt,
+        linecolor=black,
+        backgroundcolor=black!6
+    ]
+    \underline{Méthode :} pour lire les antécédents de 1, on part de l'ordonnée 1, on rejoint la courbe,
+    puis on lit les valeurs sur l'axe des abscisses.
+    \end{mdframed}
+\end{minipage}%
+
+
+\newpage
+\subsection*{\hspace{1cm} 3) Tableau de signes}
+
+\vspace{5pt}
+On considère la fonction $f$ définie par $f(x) = x^2 + 3x$, représentée ci-dessous.
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm, height=7cm,
+    axis lines=center,
+    grid=both,
+    minor tick num=1,
+    xmin=-4.5, xmax=1.5, ymin=-3, ymax=4,
+    xtick={-4,-3,-2,-1,0,1},
+    ytick={-3,-2,-1,0,1,2,3,4},
+    xlabel={$x$}, ylabel={$y$},
+]
+\addplot[domain=-4.3:1.3, samples=100, thick, blue]{x^2 + 3*x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{5pt}
+On constate que la fonction $f$ s'annule en \_\_\_\_\_\_ et en \_\_\_\_\_\_. On peut alors dresser
+son \textbf{tableau de signes} (à compléter) :
+
+\vspace{5pt}
+\[
+\begin{tikzpicture}
+    \tkzTabInit{$x$ / 1 , $f(x)$ / 1}{$-\infty$ , $-3$ , $0$ , $+\infty$}
+    \tkzTabLine{ , , , , , , }
+\end{tikzpicture}
+\]
+
+% ============================
+%   V/ Résolution graphique
+% ============================
+\newpage
+\section*{\textcolor{red}{V/ Résolution graphique d'équations et d'inéquations}}
+
+\subsection*{\hspace{1cm} 1) Résoudre $f(x) = k$ et $f(x) > k$}
+
+\vspace{5pt}
+On a représenté la courbe de la fonction $f$ définie par $f(x) = 5x - x^2$.
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=9cm,
+    axis lines=center,
+    grid=both,
+    minor tick num=1,
+    xmin=-1, xmax=6, ymin=-1, ymax=7,
+    xtick={-1,0,1,2,3,4,5,6},
+    ytick={-1,0,1,2,3,4,5,6,7},
+    xlabel={$x$}, ylabel={$y$},
+]
+\addplot[domain=0:5, samples=100, thick, blue]{5*x - x^2};
+\addplot[domain=-1:6, dashed, red]{4};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{5pt}
+\textbf{a)} Résoudre graphiquement l'équation $5x - x^2 = 4$.
+
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :} l'équation $5x - x^2 = 4$ s'écrit $f(x) = 4$. Cela revient à chercher les
+\textbf{antécédents de 4} : on part de l'ordonnée 4 et on lit les abscisses correspondantes.
+\end{mdframed}
+
+\vspace{0.5cm}
+On lit : \quad $S =$ \_\_\_\_\_\_\_\_\_\_\_\_
+
+\vspace{0.5cm}
+\textbf{b)} Résoudre graphiquement l'inéquation $5x - x^2 > 4$.
+
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :} l'inéquation $5x - x^2 > 4$ s'écrit $f(x) > 4$. On cherche les points de la
+courbe dont l'ordonnée est \textbf{strictement supérieure} à 4, puis on lit les abscisses.
+\end{mdframed}
+
+\vspace{0.5cm}
+On lit : \quad $S =$ \_\_\_\_\_\_\_\_\_\_\_\_
+
+\vspace{10pt}
+\subsection*{\hspace{1cm} 2) Résoudre $f(x) = g(x)$ et $f(x) < g(x)$}
+
+\vspace{5pt}
+On a représenté les courbes des fonctions $f$ et $g$ définies par
+$f(x) = x^2 + 2$ et $g(x) = -x^2 + 3x + 2$.
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=9cm,
+    axis lines=center,
+    grid=both,
+    minor tick num=1,
+    xmin=-1.5, xmax=3.5, ymin=-1, ymax=8,
+    xtick={-1,0,1,2,3},
+    ytick={-1,0,1,2,3,4,5,6,7,8},
+    xlabel={$x$}, ylabel={$y$},
+    legend pos=north west,
+]
+\addplot[domain=-1.3:3.3, samples=100, thick, blue]{x^2 + 2};
+\addlegendentry{$f$}
+\addplot[domain=-1.3:3.3, samples=100, thick, red]{-x^2 + 3*x + 2};
+\addlegendentry{$g$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{5pt}
+\textbf{a)} Résoudre graphiquement l'équation $f(x) = g(x)$.
+
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :} $f(x) = g(x)$ lorsque les deux courbes \textbf{se coupent}. On lit l'abscisse
+des points d'intersection.
+\end{mdframed}
+
+\vspace{0.5cm}
+On lit : \quad $S =$ \_\_\_\_\_\_\_\_\_\_\_\_
+
+\vspace{0.5cm}
+\textbf{b)} Résoudre graphiquement l'inéquation $f(x) < g(x)$.
+
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :} $f(x) < g(x)$ lorsque la courbe de $f$ est \textbf{en dessous} de celle de $g$.
+On lit les abscisses correspondantes.
+\end{mdframed}
+
+\vspace{0.5cm}
+On lit : \quad $S =$ \_\_\_\_\_\_\_\_\_\_\_\_
+
+\end{document}

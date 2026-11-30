@@ -1,0 +1,252 @@
+% !TEX program = pdflatex
+% Fiche-résumé CAPES - Algèbre linéaire en dimension finie
+% Chapitres : 22 (Espaces vectoriels), 23 (Applications linéaires), 24 (Dimension finie)
+% Compilation : pdflatex resume-algebre-dim-finie.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+%------------------------------------------------------------
+% Mise en forme
+%------------------------------------------------------------
+\definecolor{bleu}{RGB}{30,80,140}
+\definecolor{rouge}{RGB}{190,40,40}
+\definecolor{vert}{RGB}{20,120,60}
+
+% En-têtes de section colorés (sans package externe)
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+  {1.4ex plus 1ex minus .2ex}{0.8ex plus .2ex}%
+  {\normalfont\Large\bfseries\color{bleu}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}%
+  {1.1ex plus 1ex minus .2ex}{0.5ex plus .2ex}%
+  {\normalfont\large\bfseries\color{bleu!80!black}}}
+\makeatother
+
+% Environnements
+\theoremstyle{definition}
+\newtheorem{defi}{Déf.}[section]
+\theoremstyle{plain}
+\newtheorem{prop}[defi]{Prop.}
+\newtheorem{theo}[defi]{Thm}
+\newtheorem{coro}[defi]{Cor.}
+
+% Boîte "résultat-clé à retenir"
+\newcommand{\cle}[1]{%
+  \par\smallskip\noindent
+  \fcolorbox{rouge}{rouge!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+    \small\textcolor{rouge}{$\bigstar$}\ #1}}\par\smallskip}
+
+% Raccourcis
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\dir}{\oplus}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small CAPES -- Algèbre linéaire}
+\rhead{\small Dimension finie}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=1pt,topsep=2pt}
+
+%------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  {\color{bleu}\LARGE\bfseries Algèbre linéaire en dimension finie}\\[3pt]
+  {\large Fiche-résumé -- propriétés et théorèmes à connaître}\\[2pt]
+  {\itshape Espaces vectoriels $\cdot$ Applications linéaires $\cdot$ Dimension finie}\\[3pt]
+  {\footnotesize Dans toute la fiche, $\K$ désigne $\R$ ou $\C$, et $E,F,G$ des $\K$-espaces vectoriels. \textcolor{rouge}{$\bigstar$} = résultat central.}
+\end{center}
+
+%============================================================
+\section{Espaces vectoriels (chap.~22)}
+%============================================================
+
+\subsection{Définition et règles de calcul}
+\begin{defi}[Espace vectoriel]
+$(E,+,\cdot)$ est un $\K$-ev si $(E,+)$ est un groupe commutatif et si, pour $x,y\in E$, $\lambda,\mu\in\K$ :
+$1\cdot x=x$, \ $\lambda(\mu x)=(\lambda\mu)x$, \ $(\lambda+\mu)x=\lambda x+\mu x$, \ $\lambda(x+y)=\lambda x+\lambda y$.
+\end{defi}
+
+Règles de calcul : $\;0_\K\cdot x = 0_E$, \ $\lambda\cdot 0_E = 0_E$, \ $\lambda(-x)=-(\lambda x)=(-\lambda)x$.
+\cle{$\lambda\cdot x = 0_E \iff \lambda = 0_\K \ \text{ou}\ x = 0_E$.}
+
+\textbf{EV de référence :} $\K$, $\K^n$, un produit $E_1\times\cdots\times E_n$, $E^\Omega$ (applications de $\Omega$ dans $E$), $\K^\Omega$, $\K^\N$ (suites), $\mathcal M_{n,p}(\K)$, $\K[X]$, $\K_n[X]$, $\K(X)$.
+
+\subsection{Sous-espaces vectoriels}
+\begin{defi}[SEV]
+$F\subset E$ est un sev si $F\subset E$, $0_E\in F$, et $F$ stable par combinaison linéaire.
+\end{defi}
+\cle{Caractérisation : $F$ sev $\iff$ \ $F\subset E$, \ $0_E\in F$, \ et $\forall\lambda\in\K,\ \forall(x,y)\in F^2,\ \lambda x+y\in F$.}
+\textbf{Méthode usuelle :} pour montrer qu'un ensemble est un ev, montrer que c'est un sev d'un ev de référence.
+
+\textbf{Opérations :}
+\begin{itemize}
+  \item Une \emph{intersection} quelconque de sev est un sev.
+  \item \textbf{Attention :} une \emph{réunion} $F\cup G$ est un sev $\iff F\subset G$ ou $G\subset F$. Le \emph{complémentaire} n'est jamais un sev.
+  \item \emph{Somme} : $F_1+F_2=\{x_1+x_2\mid x_i\in F_i\}$ est le plus petit sev contenant $F_1$ et $F_2$.
+\end{itemize}
+
+\begin{defi}[Somme directe, supplémentaires]
+$F_1,F_2$ sont en somme directe (noté $F_1\dir F_2$) si la décomposition de tout $x\in F_1+F_2$ est unique. Ils sont supplémentaires dans $E$ si $E=F_1\dir F_2$.
+\end{defi}
+\cle{$F_1,F_2$ en somme directe $\iff$ $\big(x_1+x_2=0\Rightarrow x_1=x_2=0\big)$ $\iff$ $F_1\cap F_2=\{0\}$.\\
+Supplémentaires : $E=F_1\dir F_2 \iff \forall x\in E\ \exists!\,(x_1,x_2)\in F_1\times F_2,\ x=x_1+x_2 \iff E=F_1+F_2$ et $F_1\cap F_2=\{0\}$.}
+\textbf{Attention :} un supplémentaire n'est pas unique (dire « \emph{un} » supplémentaire). Ne pas confondre avec le complémentaire.
+
+\textbf{Exemples type :} $\mathcal M_n(\K)=\mathcal S_n(\K)\dir \mathcal A_n(\K)$ ; dans $\R^\R$, fonctions paires $\dir$ impaires.
+
+\subsection{Vect, familles}
+\begin{defi}[Sev engendré]
+$\Vect(A)$ = plus petit sev contenant $A$ = ensemble des combinaisons linéaires d'éléments de $A$.
+\end{defi}
+\begin{itemize}
+  \item \textbf{Génératrice} : $\mathcal G$ engendre $E$ si $E=\Vect(\mathcal G)$.
+  \item \textbf{Libre} : $\sum \lambda_i x_i = 0 \Rightarrow \forall i,\ \lambda_i=0$ ; sinon \textbf{liée}.
+  \item Une famille contenant $0$, ou deux vecteurs colinéaires, est liée. $(x)$ libre $\iff x\neq 0$.
+  \item $(x,y)$ liée $\iff x,y$ colinéaires. \textbf{Attention :} 2 à 2 non colinéaires $\not\Rightarrow$ libre (dès 3 vecteurs).
+  \item Sous-famille d'une libre : libre ; sur-famille d'une liée : liée.
+  \item Polynômes non nuls de degrés 2 à 2 distincts (\emph{échelonnée en degré}) : libre.
+\end{itemize}
+\cle{$(x_1,\dots,x_n)$ libre $\Longrightarrow$ unicité de la décomposition : $\sum\lambda_i x_i=\sum\mu_i x_i \Rightarrow \forall i,\ \lambda_i=\mu_i$.}
+
+\begin{defi}[Base]
+Une base de $E$ est une famille libre et génératrice. Tout $x\in E$ s'écrit alors de façon \textbf{unique} $x=\sum \lambda_i e_i$ ; les $\lambda_i$ sont les \emph{coordonnées} de $x$.
+\end{defi}
+\textbf{Bases canoniques :} $\K^n$, $\K_n[X]=(1,X,\dots,X^n)$, $\mathcal M_{n,p}(\K)=(E_{i,j})$, $(1,i)$ pour $\C$ comme $\R$-ev, polynômes de Lagrange de $\K_{n-1}[X]$.
+
+\subsection{Sous-espaces affines}
+$a+F=\{a+f\mid f\in F\}$. $\mathcal F$ est un sea s'il existe $a$ et un sev $F$ (sa \textbf{direction}, unique) tels que $\mathcal F=a+F$.
+\begin{itemize}
+  \item $a+F$ est un sev $\iff a\in F$ (et alors $a+F=F$).
+  \item Intersection de deux sea : vide, ou sea de direction $F\cap G$.
+\end{itemize}
+
+%============================================================
+\section{Applications linéaires (chap.~23)}
+%============================================================
+
+\subsection{Définition, noyau, image}
+\begin{defi}[Application linéaire]
+$u:E\to F$ linéaire si $u(x+y)=u(x)+u(y)$ et $u(\lambda x)=\lambda u(x)$. On note $\mathcal L(E,F)$, et $\mathcal L(E)$ si $E=F$.
+\end{defi}
+\cle{Caractérisation : $u$ linéaire $\iff \forall(x,y)\in E^2,\ \forall\lambda\in\K,\ \ u(\lambda x+y)=\lambda u(x)+u(y)$. \ De plus $u(0)=0$.}
+Vocabulaire : \emph{endomorphisme} ($E=F$), \emph{isomorphisme} (bijective), \emph{automorphisme} (endo. bijectif). La réciproque d'un isomorphisme est linéaire.
+
+\begin{defi}[Noyau, image]
+$\Ker u = u^{-1}(\{0\}) = \{x\in E\mid u(x)=0\}$ (sev de $E$) ; \ $\Img u = u(E)$ (sev de $F$).
+\end{defi}
+\cle{$u$ injective $\iff \Ker u=\{0\}$. \qquad $u$ surjective $\iff \Img u=F$.}
+\textbf{Méthode :} pour montrer qu'un ensemble est un sev, le voir comme un $\Ker$ ou un $\Img$.
+
+\subsection{Structure, endomorphismes remarquables}
+\begin{itemize}
+  \item $\mathcal L(E,F)$ est un $\K$-ev ; toute combinaison linéaire d'applications linéaires est linéaire.
+  \item $v\circ u$ linéaire ; la composition est bilinéaire. $(\mathcal L(E),+,\circ)$ est un \textbf{anneau} (non commutatif en général) ; ses inversibles forment le \textbf{groupe linéaire} $GL(E)$.
+  \item \textbf{Homothétie} $\lambda\,\mathrm{Id}_E$ : commute avec tout endomorphisme.
+\end{itemize}
+\cle{\textbf{Projecteur} : $p$ linéaire et $p\circ p=p$ $\iff$ $p$ est la projection sur $\Img p$ parallèlement à $\Ker p$, et $E=\Img p\dir\Ker p$. \ Alors $\Img p=\Ker(p-\mathrm{Id})=\{x:p(x)=x\}$.}
+\cle{\textbf{Symétrie} : $s$ linéaire et $s\circ s=\mathrm{Id}_E$ $\iff$ $s$ est la symétrie par rapport à $\Ker(s-\mathrm{Id})$ parallèlement à $\Ker(s+\mathrm{Id})$, et $E=\Ker(s-\mathrm{Id})\dir\Ker(s+\mathrm{Id})$. \ Lien : $s=2p-\mathrm{Id}$.}
+
+\subsection{Images de familles, caractérisation}
+Soit $u\in\mathcal L(E,F)$ et $(e_i)$ une base de $E$ :
+\begin{itemize}
+  \item $u$ injective $\iff (u(e_i))$ libre ; \ $u$ surjective $\iff (u(e_i))$ génératrice de $F$ ; \ $u$ bijective $\iff (u(e_i))$ base de $F$.
+  \item $u$ injective $\Rightarrow$ image d'une famille libre est libre ; $u$ surjective $\Rightarrow$ image d'une génératrice est génératrice.
+\end{itemize}
+\cle{Une application linéaire est \textbf{caractérisée par l'image d'une base} : pour toute famille $(f_i)$ de $F$, il existe une \emph{unique} $u\in\mathcal L(E,F)$ telle que $u(e_i)=f_i$.}
+On peut aussi définir $u$ par ses restrictions à deux sev supplémentaires.
+
+\subsection{Formes linéaires et hyperplans}
+\begin{defi}[Forme linéaire, hyperplan]
+Forme linéaire : $\varphi\in\mathcal L(E,\K)=E^*$. \ Hyperplan : noyau d'une forme linéaire \emph{non nulle}.
+\end{defi}
+\begin{itemize}
+  \item Une forme linéaire est nulle ou surjective.
+  \item $H$ hyperplan $\iff \exists$ droite $D$ telle que $E=H\dir D$. Si $D\not\subset H$ alors $E=H\dir D$.
+  \item $\Ker\varphi=\Ker\psi$ (formes non nulles) $\iff \exists\lambda\in\K^*,\ \psi=\lambda\varphi$ : les formes d'un même hyperplan sont colinéaires.
+\end{itemize}
+
+\subsection{Équations linéaires}
+\cle{Si $u(x)=b$ a une solution, l'ensemble des solutions est le sea $a+\Ker u$ ($a$ = solution particulière) : \emph{solution générale = particulière + solution générale de l'équation homogène}.}
+
+%============================================================
+\section{Dimension finie (chap.~24)}
+%============================================================
+
+\subsection{Dimension, bases}
+$E$ est de \textbf{dimension finie} s'il admet une famille génératrice finie.
+\begin{itemize}
+  \item \textbf{Base incomplète} : toute famille libre finie se complète en une base.
+  \item \textbf{Base extraite} : de toute famille génératrice finie on extrait une base.
+  \item Toutes les bases ont même cardinal : la \textbf{dimension} $\dim E$.
+\end{itemize}
+\cle{En dimension $n$ : toute famille \textbf{génératrice} a $\geq n$ éléments ; toute famille \textbf{libre} a $\leq n$ éléments.\\
+Si $\mathrm{card}=n$ : \ famille libre $\iff$ base $\iff$ famille génératrice.}
+
+\textbf{Dimensions de référence :}
+\[
+\dim\K^n=n,\quad \dim\K_n[X]=n+1,\quad \dim\mathcal M_{n,p}(\K)=np,\quad \dim_\R\C=2,
+\]
+\[
+\dim\mathcal S_n(\K)=\frac{n(n+1)}2,\qquad \dim\mathcal A_n(\K)=\frac{n(n-1)}2,\qquad \dim\mathcal M_n(\K)=n^2.
+\]
+$\K[X]$ est de dimension \emph{infinie}.
+
+\subsection{Sev, rang, sommes}
+\begin{itemize}
+  \item Si $\dim E=n$, tout sev $F$ vérifie $\dim F\leq n$, avec \ $F=E\iff \dim F=n$.
+  \item \textbf{Méthode d'égalité :} $F\subset G$ et $\dim F=\dim G \Rightarrow F=G$.
+  \item \textbf{Rang} d'une famille : $\rg\mathcal F=\dim\Vect\mathcal F$.
+  \item $\dim(E\times F)=\dim E+\dim F$ ; \ $\dim E^p=p\dim E$.
+  \item Tout sev admet (au moins) un supplémentaire ; base \emph{adaptée} = concaténation de bases des deux sev.
+\end{itemize}
+\cle{Somme directe : $\dim(F\dir G)=\dim F+\dim G$.}
+\cle{\textbf{Formule de Grassmann} : $\ \dim(F+G)=\dim F+\dim G-\dim(F\cap G)$.}
+\cle{Avec $\dim E=\dim F+\dim G$ : \ $F,G$ supplémentaires $\iff F\cap G=\{0\} \iff F+G=E$.}
+
+\subsection{Applications linéaires et dimension}
+\begin{itemize}
+  \item $F$ isomorphe à $E$ (dim finie) $\iff \dim F=\dim E$ ; tout ev de dim $n$ est isomorphe à $\K^n$.
+  \item \textbf{Rang} de $u$ : $\rg u=\dim\Img u$. \ $\rg(v\circ u)\leq\min(\rg u,\rg v)$ ; invariant par composition par un isomorphisme.
+\end{itemize}
+\cle{\textbf{Théorème du rang} : si $\dim E<\infty$ et $u\in\mathcal L(E,F)$, \ $\boxed{\dim E=\rg u+\dim\Ker u.}$}
+\cle{Si $\dim E=\dim F<\infty$ : $\quad u$ injective $\iff u$ surjective $\iff u$ bijective.\\
+En particulier pour un endomorphisme en dim finie : injectif $\iff$ surjectif $\iff$ automorphisme $\iff$ inversible à gauche $\iff$ inversible à droite.}
+\textbf{Attention :} faux en dimension infinie (ex. $P\mapsto XP$ injectif non surjectif ; $P\mapsto P'$ surjectif non injectif).
+
+\medskip
+$\dim\mathcal L(E,F)=\dim E\times\dim F$.
+
+\subsection{Hyperplans en dimension finie}
+\cle{$H$ hyperplan $\iff \dim H=\dim E-1$.}
+\begin{itemize}
+  \item Équation dans une base : $\sum a_i x_i=0$ avec $(a_i)\neq 0$ ; deux équations définissent le même hyperplan $\iff$ elles sont proportionnelles.
+  \item Intersection de $m$ hyperplans : $\dim\bigcap_{i=1}^m H_i\geq \dim E-m$.
+  \item Tout sev de dimension $n-m$ est intersection de $m$ hyperplans.
+\end{itemize}
+
+\vfill
+\begin{center}\footnotesize\itshape
+Repères de méthode : sev $\to$ caractérisation ($0\in F$, stable) ou $\Ker/\Img$ ; supplémentaires $\to$ analyse-synthèse ou dimension ; liberté $\to$ combinaison nulle ; dimension $\to$ Grassmann \& théorème du rang.
+\end{center}
+
+\end{document}

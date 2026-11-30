@@ -1,0 +1,103 @@
+% !TEX program = pdflatex
+% Carte mentale CAPES - Algèbre linéaire en dimension finie (base à adapter)
+% Compilation : pdflatex carte-mentale-algebre.tex
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[a4paper,landscape,margin=1cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{bm}
+\usetikzlibrary{arrows.meta}
+
+%------------------------------------------------------------
+% Couleurs
+%------------------------------------------------------------
+\definecolor{cCentre}{RGB}{30,80,140}
+\definecolor{cA}{RGB}{190,70,55}   % Espaces & sous-espaces
+\definecolor{cB}{RGB}{40,140,95}   % Familles & dimension
+\definecolor{cC}{RGB}{90,90,180}   % Applications linéaires
+
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\rg}{\operatorname{rg}}
+\newcommand{\Vect}{\operatorname{Vect}}
+\newcommand{\titre}{\large\bfseries}
+
+\pagestyle{empty}
+
+%------------------------------------------------------------
+\begin{document}
+
+\begin{center}
+  {\color{cCentre}\LARGE\bfseries Carte mentale -- Algèbre linéaire en dimension finie}\\[2pt]
+  {\itshape CAPES -- vue d'ensemble (chap. 22 $\cdot$ 23 $\cdot$ 24)}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{center}
+\begin{tikzpicture}[
+  every node/.style={align=left},
+  panel/.style={rounded corners=7pt, draw=#1, line width=1.2pt, fill=#1!6,
+                text width=7.9cm, inner sep=9pt, font=\small},
+  link/.style={line width=1.3pt}
+]
+
+%--- Noeud central ---
+\node[fill=cCentre, text=white, rounded corners=10pt, inner sep=10pt,
+      font=\bfseries, align=center] (C) at (0,3.2)
+      {Algèbre linéaire\\ en dimension finie};
+
+%====================== PANNEAU A : ESPACES & SEV ======================
+\node[panel=cA] (pA) at (-8.9,-2.6) {%
+  {\color{cA}\titre Espaces \& sous-espaces}\\[4pt]
+  $\bullet$ \textbf{EV} : groupe ab. $+$ loi externe\\
+  $\bullet$ $\lambda x = 0 \iff \lambda=0$ ou $x=0$ car $\K$ \textbf{corps} et non anneau quelconque\\
+  $\bullet$ \textbf{SEV} : $0\in F$, stable par comb. lin.\\
+  $\bullet$ Somme $F+G$ ; \textbf{directe} $\iff F\cap G=\{0\}$ \\ $\iff$ tout vect. \textbf{de $\bm{F+G}$} se décomp. de manière unique dans $F$ et $G$\\
+  $\bullet$ \textbf{Supplémentaires} : $E=F\oplus G$ (ie. $F+G$ remplit E)\\
+  $\bullet$ Tout vect. de $\Vect(A)$ se décompose comme comb. lin. de vect. de $A$\\
+  $\bullet$ $\Vect(A)= \bigcap\limits_{\substack{F \text{ sev} \\ A \subseteq F}} F = $ le plus petit sev contenant $A$\\
+  $\bullet$ Sous-espaces affines : $a+F$ ; sev $\iff a \in F$ ; sinon simplement sev translaté par le vect. $a$};
+
+%====================== PANNEAU B : FAMILLES & DIMENSION ======================
+\node[panel=cB] (pB) at (0,-2.6) {%
+  {\color{cB}\titre Familles, bases \& dimension}\\[4pt]
+  $\bullet$ \textbf{Libre} / \textbf{génératrice} / \textbf{base}\\
+  $\bullet$ base $\iff$ libre $+$ génératrice (décomp. unique)\\
+  $\bullet$ toutes bases de $E$ ont même cardinal\\
+  $\bullet$ $\dim\K^n=n$, $\dim\K_n[X]=n+1$\\
+  $\bullet$ gén. $\geq n$ ; libre $\leq n$ ; card $=n \Rightarrow$ base\\
+  $\bullet$ \textbf{Grassmann} : $\dim(F+G)=\dim F+\dim G-\dim(F\cap G)$\\
+  $\bullet$ $F\subset G$ et $\dim F=\dim G \Rightarrow F=G$};
+
+%====================== PANNEAU C : APPLICATIONS LINÉAIRES ======================
+\node[panel=cC] (pC) at (8.9,-2.6) {%
+  {\color{cC}\titre Applications linéaires}\\[4pt]
+  $\bullet$ $u(\lambda x+y)=\lambda u(x)+u(y)$ ; \ $u(0)=0$ (cond. nécess.)\\
+  $\bullet$ $\Ker u$, $\Img u$ (sev)\\
+  $\bullet$ inj. $\iff \Ker u=\{0\}$ ; \ surj. $\iff \Img u=F$\\
+  $\bullet$ \underline{pratique :} montrer l'inj. revient à montrer $\Ker u \subseteq \{0\}$\\
+  $\bullet$ \underline{pratique :} montrer la surj. revient à montrer $F \subseteq \Img u$\\
+  $\bullet$ on montre rarement l'existence du dernier point :
+  $u$ surj.$\iff \Vect(u(e_1),...,u(e_n))$ engendre F $\iff \rg u = \dim F$\\ 
+  $\bullet$ \textbf{Th. du rang} : $\dim E=\rg u+\dim\Ker u$\\
+  $\bullet$ dim finie égale : inj. $\iff$ surj. $\iff$ bij.\\
+  $\bullet$ projecteurs $p^2=p$ ; symétries $s^2=\mathrm{Id}$\\
+  $\bullet$ formes linéaires \& hyperplans ($\dim H=\dim E-1$)};
+
+%--- Liens ---
+\draw[link, cA] (C) -- (pA.north);
+\draw[link, cB] (C) -- (pB.north);
+\draw[link, cC] (C) -- (pC.north);
+
+\end{tikzpicture}
+\end{center}
+
+\end{document}
