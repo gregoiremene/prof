@@ -1,0 +1,93 @@
+% !TEX program = pdflatex
+% Mini-évaluation - Seconde -- SUJET B (identités remarquables, développement, factorisation)
+% Compilation : pdflatex eval-id-remarquables-seconde-B.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{array}
+
+%------------------------------------------------------------
+% Mise en forme
+%------------------------------------------------------------
+\definecolor{bleu}{RGB}{30,80,140}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Mathématiques}
+\rhead{\small Seconde \textbullet\ Sujet B}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Environnement "exercice" numéroté avec titre (+ barème à droite)
+\newcounter{exo}
+\newcommand{\exo}[1]{%
+  \refstepcounter{exo}%
+  \vspace{0.7cm}
+  \noindent{\color{bleu}\large\bfseries Exercice \theexo\ -- #1}\par
+  \nopagebreak\smallskip
+}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt}
+
+%------------------------------------------------------------
+\begin{document}
+
+%------------------- En-tête -------------------
+\begin{center}
+  {\color{bleu}\LARGE\bfseries Évaluation de calcul littéral}\\[4pt]
+  {\large Seconde}\\[6pt]
+  {\itshape Identités remarquables, développement et factorisation}
+\end{center}
+
+\vspace{6pt}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+  \small \textbf{Durée : 25 minutes.}
+
+  \textbf{Calculatrice interdite.} \quad
+
+  \vspace{5pt}
+  Détaillez vos calculs \underline{\textbf{sur une copie séparée}} et donnez chaque résultat sous sa forme la plus simple.}}
+
+%================= IDENTITÉS REMARQUABLES =================
+
+\exo{Identités remarquables\hfill\normalfont\normalsize (6 points)}
+Développer à l'aide d'une identité remarquable (sans poser la double distributivité) :
+
+\vspace{5pt}
+\hspace{1cm} $A = (x + 3)^2$ \hspace{1.5cm} $B = (x - 7)^2$ \hspace{1.5cm} $C = (x + 5)(x - 5)$
+
+%================= DÉVELOPPEMENT =================
+
+\exo{Développer et réduire\hfill\normalfont\normalsize (6 points)}
+\begin{enumerate}
+  \item Développer et réduire :
+
+  \vspace{5pt}
+  \hspace{1cm} $A = (2x + 5)(x - 3)$ \hspace{1.5cm} $B = (3x - 2)^2$
+  \item Développer puis réduire : $C = (x + 4)^2 - (x - 2)(x + 5)$
+\end{enumerate}
+
+%================= FACTORISATION =================
+
+\exo{Factoriser\hfill\normalfont\normalsize (8 points)}
+\begin{enumerate}
+  \item Factoriser en mettant en évidence un facteur commun :
+
+  \vspace{5pt}
+  \hspace{1cm} $A = 6x^2 + 15x$ \hspace{1.5cm} $B = (3x + 1)(x - 4) + (3x + 1)(2x - 1)$
+  \item Factoriser à l'aide d'une identité remarquable :
+
+  \vspace{5pt}
+  \hspace{1cm} $C = x^2 - 81$ \hspace{1.5cm} $D = 25x^2 - 16$ \hspace{1.5cm} $E = x^2 + 6x + 9$
+\end{enumerate}
+
+\end{document}
