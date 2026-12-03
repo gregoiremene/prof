@@ -1,0 +1,122 @@
+% !TEX program = pdflatex
+% CORRIGÉ - Mini-évaluation calcul littéral - Seconde -- SUJET A
+% (feuille d'éval à l'identique + résultats encadrés en rouge)
+% Compilation : pdflatex eval-id-remarquables-seconde-corrige.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{array}
+
+%------------------------------------------------------------
+% Mise en forme
+%------------------------------------------------------------
+\definecolor{bleu}{RGB}{30,80,140}
+\definecolor{rouge}{RGB}{205,30,30}
+
+% Résultat encadré en rouge (uniquement le résultat)
+\newcommand{\res}[1]{{\setlength{\fboxsep}{2pt}\,\fcolorbox{rouge}{rouge!6}{\textcolor{rouge}{$#1$}}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Mathématiques -- \textbf{Corrigé}}
+\rhead{\small Seconde \textbullet\ Sujet A}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Environnement "exercice" numéroté avec titre (+ barème à droite)
+\newcounter{exo}
+\newcommand{\exo}[1]{%
+  \refstepcounter{exo}%
+  \vspace{0.7cm}
+  \noindent{\color{bleu}\large\bfseries Exercice \theexo\ -- #1}\par
+  \nopagebreak\smallskip
+}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=6pt,topsep=4pt}
+
+%------------------------------------------------------------
+\begin{document}
+
+%------------------- En-tête -------------------
+\begin{center}
+  {\color{bleu}\LARGE\bfseries Évaluation de calcul littéral}\\[4pt]
+  {\large Seconde}\\[6pt]
+  {\itshape Identités remarquables, développement et factorisation}
+\end{center}
+
+\vspace{6pt}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+  \small \textbf{Durée : 25 minutes.}
+
+  \textbf{Calculatrice interdite.} \quad
+
+  \vspace{5pt}
+  Détaillez vos calculs \underline{\textbf{sur une copie séparée}} et donnez chaque résultat sous sa forme la plus simple.}}
+
+%================= IDENTITÉS REMARQUABLES =================
+
+\exo{Identités remarquables\hfill\normalfont\normalsize (2 points)}
+Développer à l'aide d'une identité remarquable :
+
+\vspace{5pt}
+\hspace{0.5cm} $A = (x + 6)^2 = $ \res{x^2 + 12x + 36}
+\hspace{0.8cm} $B = (4-x)^2 = $ \res{x^2 - 8x + 16}
+\hspace{0.8cm} $C = (2x + 7)(2x - 7) = $ \res{4x^2 - 49}
+
+%================= DÉVELOPPEMENT =================
+
+\exo{Développer et réduire\hfill\normalfont\normalsize (3 points)}
+\begin{enumerate}
+  \item[\textbf{A)}] $(3x + 2)(x - 4) = 3x^2 - 12x + 2x - 8 = $ \res{3x^2 - 10x - 8}
+
+  \item[\textbf{B)}] $(x + 3)^2 - (x - 1)(x + 4)
+        = \left(x^2 + 6x + 9\right) - \left(x^2 + 3x - 4\right)$
+
+  \vspace{3pt}
+  \hspace{1cm} $= x^2 + 6x + 9 - x^2 - 3x + 4 = $ \res{3x + 13}
+\end{enumerate}
+
+%================= FACTORISATION =================
+
+\exo{Factoriser\hfill\normalfont\normalsize (5 points)}
+\begin{enumerate}
+  \item Facteur commun :
+
+  \vspace{3pt}
+  \hspace{0.5cm} $A = 8x^2 + 12x = $ \res{4x(2x + 3)}
+
+  \vspace{5pt}
+  \hspace{0.5cm} $B = (2x - 1)(x + 3) + (2x - 1)(x - 5)
+                 = (2x - 1)\big[(x+3)+(x-5)\big] = (2x-1)(2x-2) = $ \res{2(2x - 1)(x - 1)}
+
+  \item Identités remarquables :
+
+  \vspace{3pt}
+  \hspace{0.5cm} $C = x^2 - 36 = $ \res{(x - 6)(x + 6)}
+  \hspace{0.8cm} $D = 49x^2 - 9 = $ \res{(7x - 3)(7x + 3)}
+  \hspace{0.8cm} $E = x^2 + 8x + 16 = $ \res{(x + 4)^2}
+\end{enumerate}
+
+{\color{gray}\vspace{20pt}}
+\hrule
+
+%================= BONUS =================
+\exo{BONUS\hfill\normalfont\normalsize}
+Développer $A = (a+b)^3$.
+
+\vspace{3pt}
+$A = (a+b)^2(a+b) = (a^2 + 2ab + b^2)(a+b)$
+
+\vspace{3pt}
+$\phantom{A} = a^3 + a^2 b + 2a^2 b + 2ab^2 + ab^2 + b^3 = $ \res{a^3 + 3a^2 b + 3ab^2 + b^3}
+
+\end{document}
