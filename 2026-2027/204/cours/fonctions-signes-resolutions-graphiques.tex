@@ -1,0 +1,459 @@
+\documentclass[12pt]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{mdframed}
+\usepackage{array}
+\usepackage[thinlines]{easytable}
+\usepackage{tkz-tab}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{sectsty}
+\usepackage[inline]{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multido}
+\usepackage{eurosym}
+% --- Page ---
+\geometry{margin=2cm}
+
+% Footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\cfoot{\thepage}
+\rfoot{\textit{G.M.}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\usetikzlibrary{shapes.misc}
+\tikzset{cross/.style={cross out, draw=black, minimum size=2*(#1-\pgflinewidth), inner sep=0pt, outer sep=0pt},
+cross/.default={4pt}}
+
+\usepackage{sectsty}
+\setlength{\parindent}{0pt}
+
+\sectionfont{\color{red}\Large\bfseries}
+\subsectionfont{\color{red}\large\bfseries\hspace{1cm}}
+
+\begin{document}
+
+% ============================
+%   TITRE
+% ============================
+\begin{center}
+    {\LARGE \textbf{Notions de fonctions (pt. 2)}}\\[4mm]
+    {\large -- 2\up{nde} --}
+\end{center}
+
+% \vspace{10pt}
+% \hrule
+% \vspace{5pt}
+
+% ============================
+%   Rappel express
+% ============================
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Rappel -- Lecture graphique}}}
+
+\vspace{5pt}
+On considère la fonction $f$ représentée ci-dessous.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10.5cm, height=8.5cm,
+    axis lines=center,
+    grid=both,
+    minor tick num=1,
+    xmin=-2.5, xmax=4.5, ymin=-3, ymax=5,
+    xtick={-2,-1,0,1,2,3,4},
+    ytick={-3,-2,-1,0,1,2,3,4,5},
+    xlabel={$x$}, ylabel={$y=f(x)$},
+]
+\addplot[domain=-1.6:3.6, samples=100, thick, blue]{-x^2 + 2*x + 3};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+% \begin{mdframed}[
+%     linewidth=0.5pt,
+%     roundcorner=5pt,
+%     linecolor=black,
+%     backgroundcolor=black!6
+% ]
+% \underline{Méthode :} pour lire \textbf{l'image} de $a$, on part de l'abscisse $a$, on rejoint la
+% courbe et on lit l'ordonnée. Pour lire \textbf{les antécédents} de $b$, on part de l'ordonnée $b$,
+% on rejoint la courbe et on lit les abscisses.
+% \end{mdframed}
+
+\vspace{5pt}
+\textbf{a)} L'image de 1 par $f$ est : \dotfill
+
+\vspace{0.8cm}
+\textbf{b)} Les antécédents de 3 par $f$ sont : \dotfill
+
+\vspace{0.8cm}
+\textbf{c)} $f(3) = $ \_\_\_\_
+
+\vspace{0.8cm}
+\textbf{d)} Les antécédents de 4 par $f$ sont : \dotfill
+
+\vspace{0.8cm}
+\textbf{e)} Placer les points $A(2,3)$ et $B(0,-1)$. Appartiennent-ils à la courbe de $f$ ?
+
+\vspace{0.6cm}
+\dotfill
+
+\end{mdframed}
+
+% ============================
+%   I/ Tableau de signes
+% ============================
+\section*{\textcolor{red}{I/ Tableau de signes d'une fonction}}
+
+\vspace{5pt}
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :}
+\begin{itemize}[nosep]
+    \item $f(x) > 0$ quand la courbe est \textbf{au-dessus} de l'axe des abscisses ;
+    \item $f(x) < 0$ quand la courbe est \textbf{en dessous} de l'axe des abscisses ;
+    \item $f(x) = 0$ aux points où la courbe \textbf{coupe} l'axe des abscisses.
+\end{itemize}
+\end{mdframed}
+
+\vspace{8pt}
+\underline{Exemple :} On considère la fonction $f$ définie par $f(x) = x^2 + 3x$, représentée ci-dessous.
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm, height=7.5cm,
+    axis lines=center,
+    grid=both,
+    minor tick num=1,
+    xmin=-4.5, xmax=1.5, ymin=-3, ymax=4,
+    xtick={-4,-3,-2,-1,0,1},
+    ytick={-3,-2,-1,0,1,2,3,4},
+    xlabel={$x$}, ylabel={$y$},
+]
+\addplot[domain=-4.3:1.3, samples=100, thick, blue]{x^2 + 3*x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{5pt}
+La courbe coupe l'axe des abscisses en $x =$ \_\_\_\_\_\_ et en $x =$ \_\_\_\_\_\_. On dresse alors le
+\textbf{tableau de signes} de $f$ (à compléter) :
+
+\vspace{5pt}
+\[
+\begin{tikzpicture}
+    \tkzTabInit{$x$ / 1 , $f(x)$ / 1}{$-\infty$ ,  ,  , $+\infty$}
+    \tkzTabLine{ , , , , , , }
+\end{tikzpicture}
+\]
+
+\vspace{10pt}
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°1 :} Dresser un tableau de signes.}}
+
+\vspace{5pt}
+On donne ci-dessous la courbe de la fonction $f$ définie par $f(x) = x^2 - x - 2$.
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=10cm, height=8.5cm,
+    axis lines=center,
+    grid=both,
+    minor tick num=1,
+    xmin=-3, xmax=4, ymin=-3, ymax=5,
+    xtick={-3,-2,-1,0,1,2,3,4},
+    ytick={-3,-2,-1,0,1,2,3,4,5},
+    xlabel={$x$}, ylabel={$y$},
+]
+\addplot[domain=-2.3:3.3, samples=100, thick, blue]{x^2 - x - 2};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\textbf{1)} La courbe coupe l'axe des abscisses en $x =$ \_\_\_\_\_\_ et en $x =$ \_\_\_\_\_\_.
+
+\vspace{8pt}
+\textbf{2)} Dresser le tableau de signes de $f$ :
+
+\vspace{100pt}
+\end{mdframed}
+
+% ============================
+%   II/ Résolution f(x)=k et f(x)>k
+% ============================
+\vspace{5pt}
+\section*{\textcolor{red}{II/ Résolution graphique de $f(x) = k$ et $f(x) > k$}}
+
+\vspace{5pt}
+On a représenté la courbe de la fonction $f$ définie par $f(x) = x^2 - 5x + 4$.
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=11cm,
+    axis lines=center,
+    grid=both,
+    minor tick num=1,
+    xmin=-1, xmax=6, ymin=-3, ymax=7,
+    xtick={-1,0,1,2,3,4,5,6},
+    ytick={-3,-2,-1,0,1,2,3,4,5,6,7},
+    xlabel={$x$}, ylabel={$y=f(x)$},
+]
+\addplot[domain=-2:6, samples=100, thick, blue]{(x-1)*(x-4)};
+% \addplot[domain=-1:6, very thick, dashed, red]{4};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{5pt}
+\textbf{a)} Résoudre graphiquement l'équation $x^2 - 5x + 4 = 4$.
+
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :} 
+\begin{itemize}
+    \item Résoudre $x^2 - 5x + 4 = 4$ revient à résoudre : \_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \vspace{15pt}
+    \item On part donc de $4$ sur l'axe des \_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \vspace{15pt}
+    \item On rejoint la courbe horizontalement et on lit les abscisses correspondantes.
+\end{itemize}
+\end{mdframed}
+
+\vspace{0.4cm}
+On lit : \quad $S =$ 
+
+\newpage
+\textbf{b)} Résoudre graphiquement l'inéquation $x^2 - 5x + 4 > 4$.
+
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :}
+\begin{itemize}
+    \item Résoudre $x^2 - 5x + 4 > 4$ revient à résoudre : \_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \vspace{15pt}
+    \item On part donc de $4$ sur l'axe des \_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \vspace{15pt}
+    \item On trace en pointillés la droite horizontale
+    
+    \vspace{15pt}
+    \item On regarde où la courbe est \_\_\_\_\_\_\_\_\_\_\_\_ à cette droite
+    
+    \vspace{15pt}
+    \item On lit les \textbf{\underline{intervalles}} solutions sur l'axe des \_\_\_\_\_\_\_\_\_\_\_\_
+\end{itemize}
+\end{mdframed}
+
+\vspace{0.4cm}
+On lit : \quad $S =$ 
+
+\vspace{12pt}
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°2 :} Résoudre graphiquement $f(x)=k$ et $f(x)>k$.}}
+
+\vspace{5pt}
+On a représenté la courbe de la fonction $f$ définie par $f(x) = 4x - x^2$.
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=7.5cm,
+    axis lines=center,
+    grid=both,
+    minor tick num=1,
+    xmin=-1, xmax=5, ymin=-1, ymax=5,
+    xtick={-1,0,1,2,3,4,5},
+    ytick={-1,0,1,2,3,4,5},
+    xlabel={$x$}, ylabel={$y$},
+]
+\addplot[domain=-1:5, samples=100, thick, blue]{4*x - x^2};
+% \addplot[domain=-1:5, dashed, red]{3};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{5pt}
+\textbf{a)} Résoudre graphiquement $4x - x^2 = 3$. \qquad $S =$ \_\_\_\_\_\_\_\_\_\_\_\_
+
+\vspace{0.5cm}
+\textbf{b)} Résoudre graphiquement $4x - x^2 > 3$. \qquad $S =$ \_\_\_\_\_\_\_\_\_\_\_\_
+
+\vspace{0.5cm}
+\textbf{c)} Dresser le tableau de signe de $f$ : 
+
+\vspace{70pt}
+\end{mdframed}
+
+% ============================
+%   III/ Résolution f(x)=g(x) -- séance suivante
+% ============================
+\newpage
+\section*{\textcolor{red}{III/ Résolution graphique de $f(x) = g(x)$ et $f(x) > g(x)$}}
+
+\vspace{5pt}
+On a représenté les courbes des fonctions $f$ et $g$ définies par
+$f(x) = x^2 + 2$ et $g(x) = -x^2 + 3x + 2$.
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=10.5cm,
+    axis lines=center,
+    grid=both,
+    minor tick num=1,
+    xmin=-1.5, xmax=3.5, ymin=-1, ymax=8,
+    xtick={-1,0,1,2,3},
+    ytick={-1,0,1,2,3,4,5,6,7,8},
+    xlabel={$x$}, ylabel={$y$},
+]
+\addplot[domain=-1.3:3.3, samples=100, thick, blue]{x^2 + 2};
+\node[anchor=west] at (axis cs:2.35,7.3) {$\mathcal{C}_f$};
+\addplot[domain=-1.3:3.3, samples=100, thick, red]{-x^2 + 3*x + 2};
+\node[anchor=west] at (axis cs:2.75,2.9) {$\mathcal{C}_g$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{5pt}
+\textbf{a)} Résoudre graphiquement l'équation $f(x) = g(x)$.
+
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :} $f(x) = g(x)$ lorsque les deux courbes \textbf{se coupent}. On lit l'abscisse des
+\textbf{\underline{points}} d'intersection.
+\end{mdframed}
+
+\vspace{0.4cm}
+On lit : \quad $S =$ 
+
+\vspace{1cm}
+\textbf{b)} Résoudre graphiquement l'inéquation $f(x) > g(x)$.
+
+\begin{mdframed}[
+    linewidth=0.5pt,
+    roundcorner=5pt,
+    linecolor=black,
+    backgroundcolor=black!6
+]
+\underline{Méthode :} $f(x) > g(x)$ lorsque la courbe de $f$ est \textbf{au-dessus} de celle de $g$.
+On lit les \textbf{\underline{intervalles}} des abscisses correspondantes.
+
+\vspace{5pt}
+$\triangle$ ATTENTION à l'inégalité \textbf{\underline{stricte}}
+\end{mdframed}
+
+\vspace{0.4cm}
+On lit : \quad $S =$
+
+\newpage
+\begin{mdframed}[
+    linewidth=1pt,
+    roundcorner=5pt,
+    linecolor=RoyalBlue,
+    innertopmargin=10pt,
+    innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°3 :} Résoudre graphiquement $f(x)=g(x)$ et $f(x)>g(x)$.}}
+
+\vspace{5pt}
+On a représenté les courbes des fonctions $f$ et $g$ définies par
+$f(x) = x^2 - 2x$ et $g(x) = x$.
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=10.5cm,
+    axis lines=center,
+    grid=both,
+    minor tick num=1,
+    xmin=-2.5, xmax=5.5, ymin=-3, ymax=8,
+    xtick={-2,-1,0,1,2,3,4,5},
+    ytick={-3,-2,-1,0,1,2,3,4,5,6,7,8},
+    xlabel={$x$}, ylabel={$y$},
+]
+\addplot[domain=-1.7:4, samples=100, thick, blue]{x^2 - 2*x};
+\node[anchor=west] at (axis cs:3.45,6.2) {$\mathcal{C}_f$};
+\addplot[domain=-2.3:5.3, samples=100, thick, red]{x};
+\node[anchor=west] at (axis cs:4.3,3.8) {$\mathcal{C}_g$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{5pt}
+\textbf{a)} Résoudre graphiquement l'équation $f(x) = g(x)$.
+
+\vspace{3cm}
+\textbf{b)} Résoudre graphiquement l'inéquation $f(x) > g(x)$.
+
+\vspace{3cm}
+\textbf{c)} Résoudre graphiquement l'inéquation $f(x) \leq g(x)$.
+
+\vspace{3cm}
+\end{mdframed}
+
+\end{document}
