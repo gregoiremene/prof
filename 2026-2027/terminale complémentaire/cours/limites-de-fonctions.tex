@@ -1,0 +1,731 @@
+\documentclass[12pt]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{mdframed}
+\usepackage{array}
+\usepackage[thinlines]{easytable}
+\usepackage{tkz-tab}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{sectsty}
+\usepackage[inline]{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multido}
+\usepackage{eurosym}
+% --- Page ---
+\geometry{margin=2cm}
+
+% Footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\cfoot{\thepage}
+\rfoot{\textit{G.M. (inspiré d'Yvan Monka)}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\usetikzlibrary{shapes.misc}
+\tikzset{cross/.style={cross out, draw=black, minimum size=2*(#1-\pgflinewidth), inner sep=0pt, outer sep=0pt},
+cross/.default={4pt}}
+
+\usepackage{sectsty}
+\setlength{\parindent}{0pt}
+
+\sectionfont{\color{red}\Large\bfseries\underline}
+\subsectionfont{\color{red}\large\bfseries\hspace{1cm}}
+
+\begin{document}
+
+% ============================
+%   TITRE
+% ============================
+\begin{center}
+    {\LARGE \textbf{Les limites de fonctions}}\\[4mm]
+    {\large -- Terminale, maths complémentaires --}
+\end{center}
+
+\vspace{6pt}
+\hrule
+\vspace{8pt}
+
+Étudier une \textbf{limite}, c'est décrire le comportement des valeurs $f(x)$ lorsque $x$
+\textbf{part vers l'infini} ($+\infty$ ou $-\infty$) ou lorsque $x$ \textbf{s'approche d'un réel}.
+
+% ================================================================
+%   PARTIE 1 : Limite à l'infini
+% ================================================================
+\section*{\textcolor{red}{Partie 1 : Limite d'une fonction à l'infini}}
+
+\subsection*{\hspace{1cm} 1) Limite infinie en l'infini}
+
+\vspace{5pt}
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=ForestGreen,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{ForestGreen}\textbf{\underline{Définition :}}}
+
+\vspace{5pt}
+On dit que la fonction $f$ admet pour limite $\bm{+\infty}$ en $\bm{+\infty}$ si $f(x)$ est
+\textbf{aussi grand que l'on veut} pourvu que $x$ soit suffisamment grand. On note :
+\[
+    \lim\limits_{x \to +\infty} f(x) = +\infty.
+\]
+\emph{(On a une définition analogue en $-\infty$, et pour une limite égale à $-\infty$.)}
+\end{mdframed}
+
+\vspace{8pt}
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{0pt}
+\underline{Exemple :} la fonction définie par $f(x) = x^2$.
+
+\vspace{8pt}
+$f(100) = 100^2 = {}$\_\_\_\_\_\_\_\_\_\_
+
+\vspace{12pt}
+$f(1\,000) = 1\,000^2 = {}$\_\_\_\_\_\_\_\_\_\_
+
+\vspace{12pt}
+Les valeurs deviennent aussi grandes que l'on veut dès que $x$ est assez grand, donc :
+\[
+    \lim\limits_{x \to +\infty} x^2 = \rule{2.5cm}{0.4pt}
+\]
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=center,
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-0.5, xmax=3.6, ymin=-1, ymax=11,
+    xtick=\empty, ytick=\empty,
+    width=8cm, height=6.5cm,
+    clip=false,
+]
+    % Courbe de f(x)=x^2 (partie des x positifs)
+    \addplot[domain=0:2, samples=60, thick, blue]{x^2};
+    % Partie surlignée : à partir d'un x suffisamment grand, f continue de croître
+    \addplot[domain=2:3.15, samples=60, line width=2.2pt, orange]{x^2};
+    % Pointillés : un "x suffisamment grand" sur l'axe des abscisses
+    \addplot[very thick, dashed, orange] coordinates {(2,0) (2,4)};
+    \node[below] at (axis cs:2,-0.25) {\footnotesize $x$ assez grand};
+    % Étiquette à côté de la courbe surlignée
+    \node[anchor=east, align=center, orange] at (axis cs:2.6,8.8)
+        {\footnotesize $f$ tend vers des valeurs};
+    \node[anchor=east, align=center, orange] at (axis cs:2.8,7.8)
+        {\footnotesize aussi grandes que l'on veut};
+    % \draw[->, orange] (axis cs:1.8,7.9) to[bend left=12] (axis cs:2.5,6.9);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{minipage}[t]{.45\textwidth}%
+    \vspace{20pt}
+    $\bm{\triangle}$ \underline{Remarques :}
+    \begin{itemize}
+        \item Une fonction qui tend vers $+\infty$ en $+\infty$ n'est \textbf{pas forcément croissante}.
+        
+        \vspace{75pt}
+        \item Certaines fonctions \textbf{n'ont pas de limite} infinie : par exemple les fonctions
+        sinusoïdales ($x \mapsto \sin x$).
+    \end{itemize}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{.5\textwidth}%
+    \vspace{10pt}
+    \includegraphics[width=0.7\textwidth]{exemple1.png}
+
+    \vspace{0pt}
+    \includegraphics[width=0.7\textwidth]{exemple2.png}
+\end{minipage}%
+
+
+\subsection*{\hspace{1cm} 2) Limite finie en l'infini}
+
+\vspace{5pt}
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=ForestGreen,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{ForestGreen}\textbf{\underline{Définition :}}}
+
+\vspace{5pt}
+On dit que $f$ admet pour limite le réel $\bm{L}$ en $\bm{+\infty}$ si $f(x)$ est
+\textbf{aussi proche de $L$ que l'on veut} pourvu que $x$ soit suffisamment grand. On note :
+\[
+    \lim\limits_{x \to +\infty} f(x) = L.
+\]
+\emph{(Définition analogue en $-\infty$.)}
+\end{mdframed}
+
+\vspace{8pt}
+\underline{Exemple :} la fonction définie par $f(x) = 2 + \dfrac{1}{x}$.
+
+\vspace{6pt}
+\hspace{0.5cm} $f(100) = 2 + \dfrac{1}{100} = {}$\_\_\_\_\_\_\_\_
+\hspace{1cm} $f(10\,000) = 2 + \dfrac{1}{10\,000} = {}$\_\_\_\_\_\_\_\_
+
+\vspace{6pt}
+Les valeurs se resserrent autour de $2$ : la courbe \og se rapproche \fg{} de la droite
+d'équation $y = 2$ sans jamais la toucher.
+\vspace{10pt}
+\[
+    \lim\limits_{x \to +\infty} \left(2 + \dfrac{1}{x}\right) = \rule{2cm}{0.4pt}
+\]
+
+\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=8cm,
+    axis lines=center, grid=both, minor tick num=0,
+    xmin=-10, xmax=10, ymin=-2, ymax=6,
+    xtick={-8,-6,-4,-2,2,4,6,8}, ytick={-2,2,4},
+    xlabel={$x$}, ylabel={$y$},
+]
+\addplot[domain=0.25:10, samples=100, thick, blue]{2 + 1/x};
+\addplot[domain=-10:-0.25, samples=100, thick, blue]{2 + 1/x};
+\addplot[domain=-10:10, samples=2, very thick, dashed, red]{2};
+\node[anchor=north, red] at (axis cs:2,2) {$y=2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-20pt}
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=ForestGreen,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{ForestGreen}\textbf{\underline{Définition :}}}
+
+\begin{minipage}[t]{.5\textwidth}%
+    \vspace{0pt}
+    Si $\lim\limits_{x \to +\infty} f(x) = L$, la droite d'équation 
+    
+    \vspace{5pt}
+    $\bm{y = L}$ est appelée :
+
+    \vspace{15pt}
+    \_\_\_\_\_\_\_\_\_\_\_\_ 
+    \_\_\_\_\_\_\_\_\_\_\_\_
+    
+    \vspace{15pt}
+    à la courbe de $f$ en $+\infty$. 
+    
+    \vspace{10pt}
+    \emph{(De même en $-\infty$.)}
+
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{.5\textwidth}%
+    \vspace{-10pt}
+    \includegraphics[width=1\textwidth]{def1.png}
+\end{minipage}%
+\end{mdframed}
+
+
+\subsection*{\hspace{1cm} 3) Limites des fonctions de référence}
+
+\vspace{5pt}
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=Red,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{red}
+\textbf{\underline{Propriétés :}} (à connaître par $\heartsuit$ \ !!) 
+
+\vspace{8pt}
+\begin{center}
+\setlength{\tabcolsep}{14pt}
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{|c|c|}
+\hline
+
+\textbf{en $+\infty$} & \textbf{en $-\infty$} \\ \hline
+$\lim\limits_{x \to +\infty} x^2 = \ \ \ \ \ \ \ \ \ \ \ \ $ &
+$\lim\limits_{x \to -\infty} x^2 = \ \ \ \ \ \ \ \ \ \ \ \ $ \\[5pt] \hline
+$\lim\limits_{x \to +\infty} x^3 = \ \ \ \ \ \ \ \ \ \ \ \ $ &
+$\lim\limits_{x \to -\infty} x^3 = \ \ \ \ \ \ \ \ \ \ \ \ $ \\[5pt] \hline
+$\lim\limits_{x \to +\infty} \sqrt{x} = \ \ \ \ \ \ \ \ \ \ \ \ $ & \\[5pt] \hline
+$\lim\limits_{x \to +\infty} \dfrac{1}{x} = \ \ \ \ \ \ \ \ \ \ \ \ $ & 
+$\lim\limits_{x \to -\infty} \dfrac{1}{x} = \ \ \ \ \ \ \ \ \ \ \ \ $ \\[5pt] \hline
+$\lim\limits_{x \to +\infty} e^{x} = \ \ \ \ \ \ \ \ \ \ \ \ $ &
+$\lim\limits_{x \to -\infty} e^{x} = \ \ \ \ \ \ \ \ \ \ \ \ $ \\[5pt] \hline
+\end{tabular}
+\end{center}
+}
+\end{mdframed}
+
+% ================================================================
+%   PARTIE 2 : Limite en un réel a
+% ================================================================
+\vspace{10pt}
+\section*{\textcolor{red}{Partie 2 : Limite d'une fonction en un réel $a$}}
+
+\subsection*{\hspace{1cm} 1) Définition}
+
+\vspace{5pt}
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=ForestGreen,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{ForestGreen}\textbf{\underline{Définition :}}}
+
+\vspace{5pt}
+On dit que $f$ admet pour limite $\bm{+\infty}$ en $\bm{a}$ si $f(x)$ est aussi grand que l'on veut
+pourvu que $x$ soit suffisamment \textbf{proche de $a$}. On note
+$\lim\limits_{x \to a} f(x) = +\infty$.
+\end{mdframed}
+
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{0pt}
+\underline{Exemple :} $f(x) = \dfrac{1}{3 - x} + 1$.
+
+\vspace{12pt}
+$f(2{,}99) = \dfrac{1}{3 - 2{,}99} + 1 = {}$\_\_\_\_\_\_\_\_
+
+\vspace{14pt}
+$f(2{,}9999) = {}$\_\_\_\_\_\_\_\_
+
+\vspace{14pt}
+Les valeurs deviennent aussi grandes que l'on veut dès que $x$ est proche de $3$ : la courbe
+\og se rapproche \fg{} de la droite d'équation $x = 3$.
+\vspace{8pt}
+\[
+    \lim\limits_{x \to 3} \left(\dfrac{1}{3-x} + 1\right) = \rule{2cm}{0.4pt}
+\]
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{0pt}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=center,
+    xlabel={$x$}, ylabel={$y$},
+    xmin=-0.5, xmax=6.3, ymin=-4, ymax=6.5,
+    xtick=\empty, ytick=\empty,
+    width=8cm, height=7cm,
+    clip=false,
+    restrict y to domain=-12:12,
+]
+    % Asymptote verticale x = 3
+    \addplot[dashed, red] coordinates {(3,-4) (3,6.4)};
+    \node[red, anchor=south] at (axis cs:3,6.4) {\footnotesize $x=3$};
+    % Asymptote horizontale y = 1
+    \addplot[dashed, red, domain=-0.3:6.2]{1};
+    % Branche de gauche (x < 3)
+    \addplot[domain=0:2.75, samples=90, thick, blue]{1/(3-x)+1};
+    % Branche de droite (x > 3)
+    \addplot[domain=3.25:6.2, samples=90, thick, blue]{1/(3-x)+1};
+    % Portion surlignée : f -> +infini quand x -> 3 par la gauche
+    \addplot[domain=2.3:2.75, samples=60, line width=2.2pt, orange]{1/(3-x)+1};
+    \node[anchor=east, align=center, orange] at (axis cs:2.05,5.2)
+        {\footnotesize $f$ tend vers $+\infty$\\ quand $x \to 3$};
+    \draw[->, orange] (axis cs:2.1,4.6) to[bend left=12] (axis cs:2.62,4.6);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=ForestGreen,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{ForestGreen}\textbf{\underline{Définition :}}}
+
+\vspace{5pt}
+Si $\lim\limits_{x \to a} f(x) = +\infty$ (ou $-\infty$), la droite d'équation $\bm{x = a}$ est
+appelée \textbf{asymptote verticale} à la courbe de $f$.
+\end{mdframed}
+
+\vspace{10pt}
+\subsection*{\hspace{1cm} 2) Limite à gauche, limite à droite}
+
+\vspace{5pt}
+\underline{Exemple :} la fonction inverse $f(x) = \dfrac{1}{x}$, définie sur $\mathbb{R}^*$, admet
+en $0$ des limites \textbf{différentes} selon le côté.
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=9cm, height=7.5cm,
+    axis lines=center, grid=both, minor tick num=0,
+    xmin=-4, xmax=4, ymin=-6, ymax=6,
+    xtick={-3,-2,-1,1,2,3}, ytick={-4,-2,2,4},
+    xlabel={$x$}, ylabel={$y$},
+]
+\addplot[domain=0.17:4, samples=100, thick, blue]{1/x};
+\addplot[domain=-4:-0.17, samples=100, thick, blue]{1/x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{10pt}
+$\bullet$ Si $x > 0$ : lorsque $x$ tend vers $0$, $f(x)$ tend vers \_\_\_\_\_\_, on note
+\[
+    \lim\limits_{x \to 0^{+}} \dfrac{1}{x} = \rule{1.8cm}{0.4pt}
+    \qquad \text{(\textbf{limite à \_\_\_\_\_\_\_\_\_} en 0).}
+\]
+
+\vspace{20pt}
+$\bullet$ Si $x < 0$ : lorsque $x$ tend vers $0$, $f(x)$ tend vers \_\_\_\_\_\_, on note
+\[
+    \lim\limits_{x \to 0^{-}} \dfrac{1}{x} = \rule{1.8cm}{0.4pt}
+    \qquad \text{(\textbf{limite à \_\_\_\_\_\_\_\_\_} en 0).}
+\]
+
+\newpage
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=RoyalBlue,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°1 :} Lire graphiquement des limites.}}
+
+\vspace{5pt}
+On donne ci-dessous la courbe d'une fonction $f = 2 + \dfrac{1}{x-1}$.
+
+\vspace{5pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=12cm, height=11cm,
+    axis lines=center, grid=both, minor tick num=0,
+    xmin=-5, xmax=7, ymin=-4, ymax=8,
+    xtick={-4,-3,-2,-1,1,2,3,4,5,6}, ytick={-3,-2,-1,1,2,3,4,5,6,7},
+    xlabel={$x$}, ylabel={$y$},
+]
+\addplot[domain=1.05:7, samples=150, thick, blue]{2 + 1/(x-1)};
+\addplot[domain=-5:0.95, samples=150, thick, blue]{2 + 1/(x-1)};
+% \addplot[domain=-5:7, samples=2, dashed, red]{2};
+% \addplot[domain=-4:8, samples=2, dashed, red] coordinates {(1,-4)(1,8)};
+% \node[anchor=south west, red] at (axis cs:5,2) {$y=2$};
+% \node[anchor=south west, red] at (axis cs:1,6.2) {$x=1$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{5pt}
+\textbf{a)} Écrire les 4 limites de $f$ et décrire les asymptotes.
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{20pt}
+\textbf{b)} En déduire le tableau de variations de $f$.
+
+
+\vspace{4cm}
+\end{mdframed}
+
+% ================================================================
+%   PARTIE 3 : Opérations sur les limites
+% ================================================================
+\newpage
+\section*{\textcolor{red}{Partie 3 : Opérations sur les limites}}
+
+\subsection*{\hspace{1cm} 1) Propriétés des opérations}
+
+\vspace{5pt}
+\textbf{F.I.} signifie \og forme indéterminée \fg{} : on ne peut
+pas conclure directement.
+
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=Red,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{red}
+\textbf{\underline{Propriété -- Somme :}}
+
+\vspace{8pt}
+\begin{center}
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$\lim f$ & $L$ & $L$ & $L$ & $+\infty$ & $-\infty$ & $+\infty$ \\ \hline
+$\lim g$ & $L'$ & $+\infty$ & $-\infty$ & $+\infty$ & $-\infty$ & $-\infty$ \\ \hline
+$\lim (f+g)$ & \rule{1.1cm}{0pt} & \rule{1.1cm}{0pt} & \rule{1.1cm}{0pt}
+             & \rule{1.1cm}{0pt} & \rule{1.1cm}{0pt} & \rule{1.1cm}{0pt} \\ \hline
+\end{tabular}
+\end{center}
+}
+\end{mdframed}
+
+\vspace{6pt}
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=Red,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{red}
+\textbf{\underline{Propriété -- Produit :}} \quad ($\infty$ désigne $+\infty$ ou $-\infty$)
+
+\vspace{8pt}
+\begin{center}
+\setlength{\tabcolsep}{14pt}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$\lim f$ & $L$ & $L \neq 0$ & $\infty$ & $0$ \\ \hline
+$\lim g$ & $L'$ & $\infty$ & $\infty$ & $\infty$ \\ \hline
+$\lim (f \times g)$ & \rule{1.3cm}{0pt} & \rule{1.3cm}{0pt}
+                    & \rule{1.3cm}{0pt} & \rule{1.3cm}{0pt} \\ \hline
+\end{tabular}
+\end{center}
+On applique la \textbf{règle des signes} pour savoir si c'est $+\infty$ ou $-\infty$.
+}
+\end{mdframed}
+
+\vspace{6pt}
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=Red,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{red}
+\textbf{\underline{Propriété -- Quotient :}} \quad ($\infty$ désigne $+\infty$ ou $-\infty$)
+
+\vspace{8pt}
+\begin{center}
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.8}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$\lim f$ & $L$ & $L \neq 0$ & $L$ & $\infty$ & $\infty$ & $0$ \\ \hline
+$\lim g$ & $L' \neq 0$ & $0$ & $\infty$ & $L$ & $\infty$ & $0$ \\ \hline
+$\lim \dfrac{f}{g}$ & \rule{1.1cm}{0pt} & \rule{1.1cm}{0pt} & \rule{1.1cm}{0pt}
+                    & \rule{1.1cm}{0pt} & \rule{1.1cm}{0pt} & \rule{1.1cm}{0pt} \\[5pt] \hline
+\end{tabular}
+\end{center}
+On applique la \textbf{règle des signes} pour savoir si c'est $+\infty$ ou $-\infty$.
+}
+\end{mdframed}
+
+\vspace{10pt}
+\begin{mdframed}[
+    linewidth=0.5pt, roundcorner=5pt, linecolor=black, backgroundcolor=black!6
+]
+\underline{Méthode : calculer une limite à l'aide des opérations.} On calcule la limite de
+\textbf{chaque morceau}, puis on applique le tableau (somme, produit ou quotient).
+\end{mdframed}
+
+\vspace{8pt}
+\underline{Exemple (à compléter) :} 
+
+\vspace{10pt}
+On cherche à calculer : $\displaystyle\lim\limits_{x \to -\infty} (x - 5)(3 + x^2)$.
+
+\vspace{10pt}
+\hspace{0.5cm} $\lim\limits_{x \to -\infty} (x - 5) = {}$\_\_\_\_\_\_
+\hspace{1.5cm} $\lim\limits_{x \to -\infty} (3 + x^2) = {}$\_\_\_\_\_\_
+
+\vspace{1cm}
+Donc, comme limite d'un \textbf{produit} :
+\[
+    \lim\limits_{x \to -\infty} (x - 5)(3 + x^2) = \rule{2.5cm}{0.4pt}
+\]
+
+\vspace{12pt}
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=RoyalBlue,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°2 :} Calculer des limites avec les opérations.}}
+
+\vspace{5pt}
+\textbf{a)} $\displaystyle\lim\limits_{x \to +\infty} \left(x^3 + e^{x}\right)$
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+
+\vspace{0.5cm}
+\textbf{b)} $\displaystyle\lim\limits_{x \to 3^{+}} \dfrac{1 - 2x}{x - 3}$ \quad
+\emph{(on étudiera le signe du dénominateur quand $x \to 3^{+}$)}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\end{mdframed}
+
+\vspace{5pt}
+\subsection*{\hspace{1cm} 2) Formes indéterminées \emph{(non exigible)}}
+
+\vspace{5pt}
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=Red,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{red}
+\textbf{\underline{Propriété :}} Les quatre \textbf{formes indéterminées} sont
+(par abus d'écriture) :
+\[
+    \text{\og}\,+\infty - \infty\,\text{\fg} \qquad
+    \text{\og}\,0 \times \infty\,\text{\fg} \qquad
+    \text{\og}\,\dfrac{\infty}{\infty}\,\text{\fg} \qquad
+    \text{\og}\,\dfrac{0}{0}\,\text{\fg}
+\]
+}
+\end{mdframed}
+
+\vspace{8pt}
+\begin{mdframed}[
+    linewidth=0.5pt, roundcorner=5pt, linecolor=black, backgroundcolor=black!6
+]
+\underline{Méthode :} lever une indétermination par factorisation \emph{(non exigible)}.
+
+\vspace{5pt}
+On factorise par le \textbf{terme de plus haut degré}, puis on conclut avec les opérations.
+\end{mdframed}
+
+\vspace{8pt}
+\underline{Exemple (à compléter) :} $\displaystyle\lim\limits_{x \to +\infty}
+\left(-3x^3 + 2x^2 - 6x + 1\right)$ \; (forme \og $\infty - \infty$ \fg).
+
+\vspace{8pt}
+On factorise par $x^3$ :
+\[
+    -3x^3 + 2x^2 - 6x + 1 = x^3\left(-3 + \dfrac{2}{x} - \dfrac{6}{x^2} + \dfrac{1}{x^3}\right).
+\]
+
+\vspace{4pt}
+\hspace{0.5cm} $\lim\limits_{x \to +\infty}\left(-3 + \dfrac{2}{x} - \dfrac{6}{x^2}
++ \dfrac{1}{x^3}\right) = {}$\_\_\_\_\_\_
+\hspace{1cm} $\lim\limits_{x \to +\infty} x^3 = {}$\_\_\_\_\_\_
+
+\vspace{0.5cm}
+Donc, par produit :
+\[
+    \lim\limits_{x \to +\infty}\left(-3x^3 + 2x^2 - 6x + 1\right) = \rule{2.5cm}{0.4pt}
+\]
+
+\vspace{6pt}
+\emph{Remarque : de même, pour un quotient de polynômes on factorise haut et bas par le
+terme de plus haut degré (formes \og $\frac{\infty}{\infty}$ \fg).}
+
+\vspace{12pt}
+\begin{mdframed}[
+    linewidth=1pt, roundcorner=5pt, linecolor=RoyalBlue,
+    innertopmargin=10pt, innerbottommargin=10pt
+]
+{\color{RoyalBlue}
+\textbf{\underline{Exercice d'application n°3 :} Déterminer une asymptote.}}
+
+\vspace{5pt}
+Soit $f$ définie sur $\mathbb{R} \setminus \{1\}$ par $f(x) = \dfrac{-2}{1 - x}$.
+Déterminer les asymptotes de la courbe de $f$.
+
+\vspace{8pt}
+\textbf{a)} Asymptote horizontale : étudier $\lim\limits_{x \to +\infty} f(x)$ et
+$\lim\limits_{x \to -\infty} f(x)$.
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+\textbf{b)} Asymptote verticale : étudier $\lim\limits_{x \to 1^{-}} f(x)$ et
+$\lim\limits_{x \to 1^{+}} f(x)$.
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+
+\vspace{0.5cm}
+{\color{black!45}\dotfill}
+\end{mdframed}
+
+% ================================================================
+%   PARTIE 4 : Composition et comparaison
+% ================================================================
+\newpage
+\section*{\textcolor{red}{Partie 4 : Limites par composition et comparaison}}
+
+\subsection*{\hspace{1cm} 1) Composition de limites}
+
+\vspace{5pt}
+\begin{mdframed}[
+    linewidth=0.5pt, roundcorner=5pt, linecolor=black, backgroundcolor=black!6
+]
+\underline{Méthode : limite d'une fonction composée.} Pour $\lim f\big(u(x)\big)$, on calcule
+d'abord $\lim u(x)$, puis la limite de $f$ \textbf{au résultat obtenu}.
+\end{mdframed}
+
+\vspace{8pt}
+\underline{Exemple (à compléter) :} $f(x) = \sqrt{2 - \dfrac{1}{x}}$ sur $\left[\frac12 ; +\infty\right[$.
+Calculer $\lim\limits_{x \to +\infty} f(x)$.
+
+\vspace{8pt}
+\hspace{0.5cm} $\lim\limits_{x \to +\infty} \dfrac{1}{x} = {}$\_\_\_\_\_\_
+\hspace{1cm} donc \quad $\lim\limits_{x \to +\infty}\left(2 - \dfrac{1}{x}\right) = {}$\_\_\_\_\_\_
+
+\vspace{0.5cm}
+En posant $X = 2 - \dfrac{1}{x}$ (donc $X \to {}$\_\_\_\_\_\_), comme $\sqrt{X} \to \sqrt{2}$ :
+\[
+    \lim\limits_{x \to +\infty} \sqrt{2 - \dfrac{1}{x}} = \rule{2cm}{0.4pt}
+\]
+
+\subsection*{\hspace{1cm} 2) Comparaison}
+
+\vspace{5pt}
+\begin{mdframed}[
+    linewidth=0.5pt, roundcorner=5pt, linecolor=black, backgroundcolor=black!6
+]
+\underline{Méthode : limite par comparaison.} Si $f(x) \geq g(x)$ (pour $x$ assez grand) et
+$\lim\limits_{x \to +\infty} g(x) = +\infty$, alors $\lim\limits_{x \to +\infty} f(x) = +\infty$.
+\end{mdframed}
+
+\vspace{8pt}
+\underline{Exemple (à compléter) :} $\displaystyle\lim\limits_{x \to +\infty} (x + \sin x)$.
+
+\vspace{8pt}
+Comme $\sin x$ n'a pas de limite, la forme donnée est indéterminée. On \textbf{encadre} :
+\[
+    -1 \leq \sin x \quad\Longrightarrow\quad x - 1 \leq x + \sin x.
+\]
+
+\vspace{4pt}
+\hspace{0.5cm} Or $\lim\limits_{x \to +\infty} (x - 1) = {}$\_\_\_\_\_\_, donc \textbf{par comparaison} :
+\[
+    \lim\limits_{x \to +\infty} (x + \sin x) = \rule{2cm}{0.4pt}
+\]
+
+\end{document}
