@@ -1,0 +1,179 @@
+\documentclass[12pt]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{multicol}
+\usepackage{lmodern}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{mdframed}
+\usepackage{array}
+\usepackage[thinlines]{easytable}
+\usepackage{tkz-tab}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{sectsty}
+\usepackage[inline]{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{multido}
+% --- Page ---
+\geometry{margin=2cm}
+
+% Footer
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\cfoot{\thepage}
+\lfoot{\textit{G.M.}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\parindent}{0pt}
+
+% Exercice numéroté
+\newcounter{exo}
+\newcommand{\exo}[1]{%
+  \refstepcounter{exo}%
+  \vspace{0.6cm}
+  {\color{red}\large\bfseries Exercice \theexo.}\ #1\par
+  \smallskip}
+
+\begin{document}
+
+% ============================
+%   TITRE
+% ============================
+\begin{center}
+    {\LARGE \textbf{TD -- Signe de fonctions et résolutions graphiques}}\\[3mm]
+    {\large -- 2\up{nde}4 --}
+\end{center}
+
+\vspace{2mm}
+\hrule
+
+% ============================
+\exo{Pour chacune des fonctions ci-dessous, dresser le tableau de signes.}
+
+\begin{minipage}[t]{.45\textwidth}%
+    \vspace{0pt}
+    \textbf{a)} $h(x) = 2x - 4$
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[width=9cm,height=7cm,axis lines=center,grid=both,minor tick num=1,
+        xmin=-1.5,xmax=5.5,ymin=-6,ymax=4.5,xtick={-1,0,1,2,3,4,5},ytick={-6,-4,-2,0,2,4},
+        xlabel={$x$},ylabel={$y$}]
+    \addplot[domain=-1:4.3,samples=2,thick,blue]{2*x-4};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{.45\textwidth}%
+    \vspace{0pt}
+    \textbf{b)} $f(x) = x^2 - 4$
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[width=9cm,height=6.5cm,axis lines=center,grid=both,minor tick num=1,
+        xmin=-3.5,xmax=3.5,ymin=-5.2,ymax=5,xtick={-3,-2,-1,0,1,2,3},ytick={-4,-2,0,2,4},
+        xlabel={$x$},ylabel={$y$}]
+    \addplot[domain=-3.5:3,samples=100,thick,blue]{x^2-4+2*x};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+\end{minipage}%
+
+\vspace{30pt}
+% ============================
+\exo{On donne la courbe de la fonction $g$ définie par $g(x) = -x^2 + 2x + 3$.}
+
+\vspace{-5pt}
+\begin{minipage}[t]{.45\textwidth}%
+    \vspace{0pt}
+    \begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[width=10cm,height=10cm,axis lines=center,grid=both,minor tick num=1,
+        xmin=-2.5,xmax=4.5,ymin=-4,ymax=5,xtick={-2,-1,0,1,2,3,4},ytick={-4,-3,-2,-1,0,1,2,3,4,5},
+        xlabel={$x$},ylabel={$y$}]
+    \addplot[domain=-2.3:4.3,samples=100,thick,blue]{-x^2+2*x+3};
+    \end{axis}
+    \end{tikzpicture}
+    \end{center}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{.45\textwidth}%
+    \vspace{15pt}
+    \textbf{a)} Donner l'ensemble de définition de $g$.
+
+    \vspace{10pt}
+    \textbf{b)} Dresser le tableau de signes de $g$.
+
+    \vspace{10pt}
+    \textbf{c)} Résoudre \underline{graphiquement} les équations :
+    \begin{enumerate}
+        \item $g(x)=0$
+        \item $g(x)=4,5$
+        \item $g(x)=-\dfrac{9}{4}$
+    \end{enumerate}
+
+    \vspace{5pt}
+    \textbf{d)} Résoudre \underline{graphiquement} les inéquations : 
+    \begin{enumerate}
+        \item $g(x)>0$
+        \item $g(x)\leq3$
+        \item $g(x)\leq4,5$
+    \end{enumerate}
+\end{minipage}%
+
+\vspace{2.5cm}
+
+
+% ============================
+\exo{On a tracé la parabole de $f(x) = -x^2 + 4$ et la droite de $g(x) = x + 2$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=10cm,axis lines=center,grid=both,minor tick num=1,
+    xmin=-4.3,xmax=3.3,ymin=-4.3,ymax=5.5,
+    xtick={-4,-3,-2,-1,0,1,2,3},ytick={-4,-3,-2,-1,0,1,2,3,4,5},
+    xlabel={$x$},ylabel={$y$}]
+\addplot[domain=-3:3,samples=120,thick,blue]{-x^2+4};
+\node[anchor=west,blue] at (axis cs:1.8,1.3) {$\mathcal{C}_f$};
+\addplot[domain=-4.2:3.2,samples=2,thick,red]{x+2};
+\node[anchor=west,red] at (axis cs:2.1,4.8) {$\mathcal{C}_g$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\underline{Résoudre graphiquement :}
+
+\vspace{5pt}
+\textbf{1.} $f(x)=g(x)$ \hspace{1cm} \textbf{2.} $f(x)>g(x)$ \hspace{1cm} \textbf{3.} $f(x)\leq g(x)$
+
+\vspace{0.8cm}
+
+% ============================
+\exo{On donne la courbe de la fonction $f$ définie par $f(x) = x^2 - x - 6$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=8cm,axis lines=center,grid=both,minor tick num=1,
+    xmin=-4.3,xmax=5.3,ymin=-6.5,ymax=6.3,
+    xtick={-4,-3,-2,-1,0,1,2,3,4,5},ytick={-6,-4,-2,0,2,4,6},
+    xlabel={$x$},ylabel={$y$}]
+\addplot[domain=-3.2:4.2,samples=120,thick,blue]{x^2-x-6};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item Dresser le tableau de signes de $f$.
+  \item \underline{En déduire} les solutions de l'inéquation $f(x) \geqslant 0$.
+  \item \underline{Toujours à l'aide du tableau}, résoudre l'inéquation $f(x) < 0$.
+\end{enumerate}
+
+\end{document}
