@@ -1,0 +1,162 @@
+% !TEX program = pdflatex
+% CORRIGÉ - Interrogation suites et limites - Terminale, Maths complémentaires
+% (sujet à l'identique + résultats encadrés en rouge)
+% Compilation : pdflatex interro-suites-limites-corrige.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{bm}
+
+%------------------------------------------------------------
+% Mise en forme
+%------------------------------------------------------------
+\definecolor{bleu}{RGB}{30,80,140}
+\definecolor{rouge}{RGB}{205,30,30}
+
+% Résultat encadré en rouge (uniquement le résultat)
+\newcommand{\res}[1]{{\setlength{\fboxsep}{2pt}\,\fcolorbox{rouge}{rouge!6}{\textcolor{rouge}{$#1$}}}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Mathématiques complémentaires}
+\rhead{\small TermCO2}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Environnement "exercice" numéroté avec titre + barème
+\newcounter{exo}
+\newcommand{\exo}[2]{%
+  \refstepcounter{exo}%
+  \vspace{0.7cm}
+  \noindent{\color{bleu}\large\bfseries Exercice \theexo\ -- #1%
+    \hfill \textnormal{\small\mdseries (#2)}}\par
+  \nopagebreak\smallskip
+}
+
+\setlength{\parindent}{0pt}
+\setlist[enumerate]{leftmargin=*,itemsep=5pt,topsep=4pt}
+
+%------------------------------------------------------------
+\begin{document}
+
+%------------------- En-tête -------------------
+\begin{center}
+  {\color{bleu}\LARGE\bfseries Interrogation -- Suites et limites}\\[4pt]
+  {\large Terminale -- Mathématiques complémentaires}\\[6pt]
+  {\itshape Durée : 1h \quad -- \quad Calculatrice \textbf{\underline{NON}} autorisée}
+\end{center}
+
+\vspace{6pt}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+  \small \textbf{Consignes.} Toutes les réponses doivent être \textbf{justifiées} et
+  écrites sur une feuille \textbf{séparée}.}}
+
+
+%================= EXERCICE 1 =================
+\exo{Limites}{6 points}
+Déterminer, si elle existe, la limite de chacune des suites suivantes
+(lorsque $n$ tend vers $+\infty$) :
+
+\smallskip
+\begin{multicols}{2}
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=10pt]
+  \item $u_n = \left(\dfrac{32}{47}\right)^{\,n}$ \quad \res{0}
+  \item $u_n = 2 \times 3^{\,n}$ \quad \res{+\infty}
+  \item $u_n = 5 - \dfrac{1}{n}$ \quad \res{5}
+  \item $u_n = (-4)^{\,n}$ \quad \res{\text{pas de limite}}
+  \item $u_n = n^3 + 1$ \quad \res{+\infty}
+  \item $u_n = 6 + (0{,}9)^{\,n}$ \quad \res{6}
+  \item $u_n = \dfrac{n^3}{4 + \dfrac{1}{n}}$ \quad \res{+\infty}
+  \item $u_n = \dfrac{\left(\dfrac{3}{5}\right)^n}{\left(\dfrac{4}{3}\right)^n}$ \quad \res{0}
+\end{enumerate}
+\end{multicols}
+
+%================= EXERCICE 2 =================
+\exo{Des suites}{4 points}
+
+1. Soit $(u_n)$ une suite telle que, pour tout entier $n \in \mathbb{N}$, on a :
+\[
+u_n \leq -3n^2 +4
+\]
+
+Déterminer $\lim\limits_{n \to +\infty} u_n$. \qquad \res{\lim\limits_{n \to +\infty} u_n = -\infty}
+
+\vspace{20pt}
+2. Soit $(w_n)$ une suite telle que, pour tout entier $n \in \mathbb{N}$, on a :
+\[
+-1 + 2n \leq w_n \leq 1 + 2n
+\]
+
+Déterminer $\lim\limits_{n \to +\infty} w_n$. \qquad \res{\lim\limits_{n \to +\infty} w_n = +\infty}
+
+%================= EXERCICE 3 =================
+\exo{Une suite particulière}{4 points}
+On considère la suite $(v_n)$ définie, pour tout entier $n \geqslant 1$, par :
+\[ v_n = \dfrac{\cos n}{n^3}. \]
+
+\begin{enumerate}[]
+  \item Pour tout $n \geq 1$, déterminer un encadrement de $v_n$.
+
+  \res{-\dfrac{1}{n^3} \leqslant v_n \leqslant \dfrac{1}{n^3}}
+  \item En déduire la limite de la suite $(v_n)$. \qquad \res{\lim\limits_{n \to +\infty} v_n = 0}
+\end{enumerate}
+
+%================= EXERCICE 3 =================
+\exo{Une suite géométrique}{6 points}
+On définit $(u_n)$ une suite géométrique de raison $\dfrac{2}{3}$ et de premier terme
+$u_0 = 2$.
+
+\begin{enumerate}
+  \item Donner l'expression de $u_n$ en fonction de $n$. \qquad \res{u_n = 2\left(\dfrac{2}{3}\right)^{\!n}}
+  \item Calculer $u_3$. \qquad \res{u_3 = \dfrac{16}{27}}
+  \item Déterminer le sens de variation de $(u_n)$ en \underline{justifiant}. \qquad \res{\text{décroissante}}
+  \item En déduire la limite de $(u_n)$. \qquad \res{\lim\limits_{n \to +\infty} u_n = 0}
+  \item On pose $S_n = u_0 + u_1 + u_2 + \cdots + u_n$.
+  \begin{enumerate}[label=\alph*)]
+          \item Exprimer $S_n$ en fonction de $n$.
+
+          \res{S_n = 6\left(1-\left(\dfrac{2}{3}\right)^{\!n+1}\right)}
+          \item Déterminer la limite de la suite $(S_n)$. \qquad \res{\lim\limits_{n \to +\infty} S_n = 6}
+        \end{enumerate}
+\end{enumerate}
+
+%================= EXERCICE 4 =================
+\exo{BONUS}{? points}
+Soit $(u_n)$ une suite définie pour tout $n \geq 1$ par :
+\[
+u_n = \dfrac{3n^2+1}{2n}
+\]
+
+\begin{enumerate}
+  \item Soit $A$ un nombre réel. Montrer que :
+
+  \vspace{5pt}
+  \hspace{1cm}$u_n \geq A \iff 3n^2 - 2A \times n + 1 \geq 0$ \qquad \res{3n^2 - 2A\,n + 1 \geq 0}
+
+  \item En reconnaissant une équation du second ordre, discuter suivant les valeurs de
+  $A$ le signe du discriminant. \qquad \res{\Delta = 4A^2 - 12}
+
+  \item En déduire la valeur du plus petit entier $n_0$ \textbf{qui dépend de $\bm{A}$}, tel que pour tout $n \geq n_0$,
+  on ait $u_n \geq A$.
+
+  \res{n_0 = \left\lceil \dfrac{A + \sqrt{A^2-3}}{3} \right\rceil \ \text{(et } n_0 = 1 \text{ si } A \leqslant \sqrt{3})}
+
+  \item En déduire la limite de $v_n$ en $+\infty$. \qquad \res{\lim\limits_{n \to +\infty} u_n = +\infty}
+\end{enumerate}
+
+\vspace{20pt}
+\begin{center}
+  \textbf{\it{BON COURAGE ! (vous allez en avoir besoin)}}
+\end{center}
+\end{document}
